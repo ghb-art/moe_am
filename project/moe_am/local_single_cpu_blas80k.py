@@ -1,0 +1,191 @@
+"""Guarded 80k GPU-key audit of CBLAS candidate; never a live benchmark.
+
+Both paths share the exact GPU-built offline keys. The native path is an audit
+adapter which redundantly computes NumPy attention once; timings are invalid.
+NumPy warning/raise translation is known to differ and is NOT declared solved.
+"""
+from __future__ import annotations
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path
+
+from .common import BusinessBusy,atomic_json,check_lease,read_json
+from .local_single_benchmark import _commit,_inputs,_receipt,_reference,_stage_receipt,compare_event
+from .local_single_cpu_benchmark import LAYERS,REQUIRED_SOURCES
+from .local_single_cpu_blas_candidate import borrow_reference_request
+from .local_single_cpu_blas_search import Search,sha256
+from .local_single_cpu_core import CpuGateBank
+from .local_single_cpu_prestage import PrestagedCpuHistory
+from .local_single_cpu_score_equivalence import differences
+from .local_single_pipeline import budget,validate_config,verify
+
+ROOT=Path('/opt/moe/data/results/local_single_cpu_blas80k_v1')
+STAGE='cpu_blas80k'
+PRIOR=Path('/opt/moe/data/results/local_single_cpu_blas_search_v1/real_score_audit.json')
+PRIOR_RECEIPT=Path('/opt/moe/data/execution/local_single_cpu_blas_search_v1/real_complete.json')
+PRIOR_CONTRACTS=Path('/opt/moe/data/execution/local_single_cpu_blas_search_v1/contracts_complete.json')
+EXTRA=frozenset({'moe_am/local_single_cpu_blas80k.py','moe_am/local_single_cpu_blas_candidate.py',
+    'moe_am/local_single_cpu_blas_search.py','moe_am/native/local_single_cpu_blas_search.cpp',
+    'tests/test_local_single_cpu_blas_candidate.py'})
+
+
+def offline_digest(offline):
+    """Hash existing arrays in place; no extra history/key array is made."""
+    h=hashlib.sha256()
+    for layer in sorted(offline):
+        h.update(str(layer).encode())
+        for key in ('a','old','value_a','value_m'):
+            values=offline[layer][key];values=values if isinstance(values,tuple) else (values,)
+            for value in values:
+                if not value.flags.c_contiguous:raise ValueError('Offline audit key is not contiguous')
+                h.update(memoryview(value).cast('B'))
+    return h.hexdigest()
+
+
+def combined_differences(left,right):
+    """Compare actual C++ masked scores to NumPy operation/rounding bits."""
+    import numpy as np
+    out=[]
+    for area in ('offline','online'):
+        ref=left['audit'][area];actual=right['audit'][area]['masked_scores']
+        a,m=ref['attention_scores'],ref['moe_scores']
+        expected=None if a is None or m is None else np.float32(.5)*(a+m)
+        if expected is not None:expected[~ref['valid_mask']]=-np.inf
+        if (expected is None)!=(actual is None):out.append(area+'_masked_score_presence')
+        elif expected is not None and not np.array_equal(expected.view(np.uint32),actual.view(np.uint32)):
+            out.append(area+'_masked_score_bits')
+    return out
+
+
+def save_mismatch(folder,*,rid,step,layer,fields,left,right):
+    """Retain auditable exact score/mask/state bits for the first mismatch."""
+    import numpy as np
+    import torch
+    folder.mkdir(parents=True,exist_ok=True);arrays={}
+    for label,result in (('baseline',left),('candidate',right)):
+        for area in ('offline','online'):
+            for key,value in result['audit'][area].items():
+                if key=='row_coordinates' or value is None:continue
+                if isinstance(value,np.ndarray):arrays[f'{label}_{area}_{key}']=value
+        for key in ('state','selected_a','selected_m'):
+            tensor=result.get(key)
+            if tensor is not None:
+                arrays[label+'_'+key]=tensor.detach().cpu().reshape(-1).view(torch.int16).numpy()
+    temp=folder/'mismatch_arrays.npz.partial';target=folder/'mismatch_arrays.npz'
+    with temp.open('wb') as handle:
+        np.savez_compressed(handle,**arrays);handle.flush();os.fsync(handle.fileno())
+    temp.replace(target)
+    def safe(value):
+        return str(value) if isinstance(value,float) and not math.isfinite(value) else value
+    atomic_json(folder/'mismatch.json',{'request_id':rid,'decode_step':step,'target_layer':layer,
+        'fields':fields,'arrays_sha256':sha256(target),
+        'baseline':{k:safe(left.get(k)) for k in ('ids','candidate','fallback_reason','raw_candidates','valid_candidates','score')},
+        'candidate':{k:safe(right.get(k)) for k in ('ids','candidate','fallback_reason','raw_candidates','valid_candidates','score')}})
+
+
+def prior_gate(config):
+    data=read_json(PRIOR);receipt=read_json(PRIOR_RECEIPT);contracts=read_json(PRIOR_CONTRACTS)
+    if (any(config.get('inputs',{}).get(str(path))!=sha256(path) for path in (PRIOR,PRIOR_RECEIPT,PRIOR_CONTRACTS))
+            or receipt.get('passed') is not True or receipt.get('result_sha256')!=sha256(PRIOR)
+            or contracts.get('passed') is not True or contracts.get('gpu_requested') is not False
+            or contracts.get('source_sha256',{}).get('/opt/moe/project/moe_am/local_single_cpu_blas_search.py')!=sha256(Path('/opt/moe/project/moe_am/local_single_cpu_blas_search.py'))
+            or contracts.get('source_sha256',{}).get('/opt/moe/project/moe_am/native/local_single_cpu_blas_search.cpp')!=sha256(Path('/opt/moe/project/moe_am/native/local_single_cpu_blas_search.cpp'))
+            or config.get('inputs',{}).get(str(PRIOR))!=sha256(PRIOR)
+            or data.get('passed') is not True or data.get('bitwise_score_and_choice_parity') is not True
+            or data.get('mismatched_events')!=0 or data.get('events')!=12):
+        raise ValueError('Bound 12-event native score parity gate did not pass')
+    library=Path(data['build']['library'])
+    if library.is_symlink() or sha256(library)!=data['build']['library_sha256']:
+        raise ValueError('Compiled native library differs from bound audit')
+    return data,library
+
+
+def run(job):
+    if (job.get('stage')!=STAGE or job.get('gpu') is not True or not job.get('lease_path')
+            or Path(job.get('output_dir','')).resolve()!=ROOT.resolve() or ROOT.is_symlink()):
+        raise ValueError('Expected separately guarded GPU-key audit')
+    config=read_json(job['run_config_path']);verify(config,ROOT)
+    if (config.get('identity')!=job.get('identity') or not (set(REQUIRED_SOURCES)|set(EXTRA)).issubset(config['sources'])):
+        raise ValueError('GPU-key audit source identity incomplete')
+    _,execution,_,_=validate_config(config['config']);check_lease(job['lease_path']);budget(64<<20,execution=execution)
+    prior,library=prior_gate(config)
+    import gc
+    import numpy as np
+    import torch
+    from safetensors import safe_open
+    records,gpu_gate,manifest,_,_,binding,precision,settings=_inputs(dict(job,stage='accuracy'))
+    cpu_gate=CpuGateBank.from_checkpoint(job['model_path'])
+    baseline=PrestagedCpuHistory(records,cpu_gate,history_gate=gpu_gate,layers=LAYERS,lease_path=job['lease_path'])
+    torch.cuda.synchronize();gpu_gate=None;gc.collect()
+    base=ROOT/STAGE;base.mkdir(parents=True,exist_ok=True);outputs=[];requests=[]
+    with Search(library,expected_openblas_sha256=prior['blas']['mapped_openblas_sha256']) as engine:
+        for record in records:
+            check_lease(job['lease_path']);budget(4<<20,execution=execution)
+            rid=str(record['id']);token=hashlib.sha256(rid.encode()).hexdigest()[:24]
+            folder=base/'requests'/token;identity=hashlib.sha256((job['identity']+':'+STAGE+':'+token).encode()).hexdigest()
+            done=_receipt(folder/'complete.json',identity)
+            if done is None:
+                if (folder/'mismatch.json').exists() or (folder/'mismatch_arrays.npz').exists():
+                    raise RuntimeError('Existing mismatch evidence retained; diagnose before retry')
+                reference,reference_sha=_reference(rid,64)
+                with safe_open(record['trace_file'],framework='pt',device='cpu') as source:
+                    residual=source.get_tensor('router_residual')
+                if residual.shape[0]!=64 or record['a'].shape[0]!=64:raise ValueError('Expected 64 decode states')
+                left=baseline.for_request(record,capacity=64,audit=True)
+                right=borrow_reference_request(left,engine)
+                if right.offline is not left.offline:raise RuntimeError('Offline key storage was duplicated')
+                digest_before=offline_digest(left.offline);count=0
+                with np.errstate(invalid='ignore'):
+                    for step in range(64):
+                        check_lease(job['lease_path'])
+                        left.begin_token(step);right.begin_token(step)
+                        left.reveal('m',0,record['ffn'][step,0]);right.reveal('m',0,left.current[('ffn',0)])
+                        for layer in LAYERS:
+                            left.reveal('a',layer-1,record['a'][step,layer-1])
+                            right.reveal('a',layer-1,left.current[('a',layer-1)])
+                            z=residual[step,layer-2];a=left.first(layer,z);b=right.first(layer,z)
+                            diff=differences(a,b)+combined_differences(a,b)
+                            _,_,reference_diff=compare_event(step,layer,a,reference)
+                            if reference_diff:diff.extend('old_reference_'+x for x in reference_diff)
+                            if diff:
+                                save_mismatch(folder,rid=rid,step=step,layer=layer,fields=diff,left=a,right=b)
+                                raise ValueError('CBLAS event differs; exact artifacts retained: '+json.dumps(diff))
+                            count+=1
+                            left.reveal('m',layer-1,record['ffn'][step,layer-1])
+                            right.reveal('m',layer-1,left.current[('ffn',layer-1)])
+                        left.reveal('a',max(LAYERS),record['a'][step,max(LAYERS)])
+                        right.reveal('a',max(LAYERS),left.current[('a',max(LAYERS))])
+                        left.finish_token();right.finish_token()
+                if count!=1600 or offline_digest(left.offline)!=digest_before:
+                    raise ValueError('Event coverage or immutable shared offline keys differ')
+                result={'request_id':rid,'events':count,'mismatches':0,'reference_sha256':reference_sha,
+                        'shared_offline_keys_sha256':digest_before}
+                folder.mkdir(parents=True,exist_ok=True);atomic_json(folder/'summary.json',result)
+                done=_commit(folder,identity,{'request_id':rid},['summary.json'])
+                del left,right;gc.collect()
+            result=read_json(folder/'summary.json')
+            if result.get('request_id')!=rid or result.get('events')!=1600 or result.get('mismatches')!=0:
+                raise ValueError('Committed request audit differs')
+            requests.append(result);outputs += [folder/'complete.json']+[folder/name for name in done['outputs']]
+        blas=engine.description
+    if len(requests)!=50 or sum(r['events'] for r in requests)!=80000:raise ValueError('80k audit incomplete')
+    report={'passed':True,'score_mask_candidate_state_top6_bit_parity':True,'events':80000,'requests':50,
+        'mismatches':0,'prior_12_event_audit_sha256':sha256(PRIOR),'blas':blas,'precision':precision,
+        'precision_settings':settings,'source':binding,'history':'Original GPU-projected offline key construction; shared arrays between both audit paths.',
+        'warning_semantics':'Unresolved: native CBLAS does not translate NumPy invalid=warn/raise. Audit uses invalid=ignore. Full behavioral equivalence is NOT established.',
+        'performance_scope':'Audit only; attention score is redundantly computed. No performance or real-forward claim.',
+        'memory_scope':'Offline arrays/values shared; separate 64-slot online masks/keys and candidate score arrays are audit-only extra memory.'}
+    path=base/'summary.json';atomic_json(path,report);outputs.append(path)
+    return _stage_receipt(job,outputs,requests=50,events=80000)
+
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--job',type=Path,required=True)
+    try:run(read_json(parser.parse_args().job))
+    except BusinessBusy:raise SystemExit(75)
+
+if __name__=='__main__':main()

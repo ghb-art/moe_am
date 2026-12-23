@@ -1,0 +1,6 @@
+# Torch/Transformers remain supplied by the pinned base image.
+accelerate==1.12.0
+matplotlib==3.10.8
+pyarrow==22.0.0
+numpy==2.3.5
+safetensors==0.8.0

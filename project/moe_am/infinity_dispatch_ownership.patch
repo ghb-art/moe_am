@@ -1,0 +1,290 @@
+--- /dev/null
++++ b/core/model/expert_node_ownership.h
+@@ -0,0 +1,58 @@
++#pragma once
++
++#include <atomic>
++#include <cstdint>
++
++enum class NodeExecState : std::uint8_t {
++  IDLE = 0,
++  FETCHING = 1,
++  EXECUTING = 2,
++  RESIZE_RESERVED = 3,
++  PREFETCHING = 4,
++  EVICTING = 5,
++};
++
++// On failure return the owner observed by the CAS, even when that owner
++// completes before the caller reads any other state.
++inline NodeExecState TryClaimNode(std::atomic<NodeExecState>& state,
++                                 NodeExecState owner) noexcept {
++  auto expected = NodeExecState::IDLE;
++  state.compare_exchange_strong(expected, owner, std::memory_order_acq_rel);
++  return expected;
++}
++
++inline bool IsBackgroundNodeOwner(NodeExecState state) noexcept {
++  return state == NodeExecState::PREFETCHING ||
++         state == NodeExecState::EVICTING ||
++         state == NodeExecState::RESIZE_RESERVED;
++}
++
++inline bool TryClaimBackgroundNode(std::atomic<NodeExecState>& state,
++                                   const std::atomic<int>& pending_demand,
++                                   NodeExecState owner) noexcept {
++  if (pending_demand.load(std::memory_order_acquire) != 0 ||
++      TryClaimNode(state, owner) != NodeExecState::IDLE) {
++    return false;
++  }
++  // A demand can register between the first pending check and the claim.
++  if (pending_demand.load(std::memory_order_acquire) != 0) {
++    state.store(NodeExecState::IDLE, std::memory_order_release);
++    return false;
++  }
++  return true;
++}
++
++class ReleaseNodeClaim {
++ public:
++  explicit ReleaseNodeClaim(std::atomic<NodeExecState>* state) : state_(state) {}
++  ~ReleaseNodeClaim() {
++    if (state_ != nullptr) {
++      state_->store(NodeExecState::IDLE, std::memory_order_release);
++    }
++  }
++  ReleaseNodeClaim(const ReleaseNodeClaim&) = delete;
++  ReleaseNodeClaim& operator=(const ReleaseNodeClaim&) = delete;
++
++ private:
++  std::atomic<NodeExecState>* state_;
++};
+--- a/core/model/model_topology.h
++++ b/core/model/model_topology.h
+@@ -18,6 +18,7 @@
+   #include <nvtx3/nvtx3.hpp>
+ #endif
+ 
++#include "model/expert_node_ownership.h"
+ #include "base/noncopyable.h"
+ #include "common/pytorch.h"
+ #include "common/types.h"
+@@ -34,13 +35,6 @@
+   NODE_STATE_VISITED = 0x4,
+ };
+ 
+-enum class NodeExecState : uint8_t {
+-  IDLE = 0,
+-  FETCHING = 1,
+-  EXECUTING = 2,
+-  RESIZE_RESERVED = 3,
+-};
+-
+ enum class ResizeOutcome {
+   COMMITTED,
+   REJECTED,
+@@ -71,7 +65,6 @@
+   std::mutex
+       mutex;  // DEPRECATED: use exec_state for dispatch/prefetch coordination
+   std::atomic<NodeExecState> exec_state{NodeExecState::IDLE};
+-  std::atomic<bool> is_prefetching{false};
+   std::atomic<int> pending_dispatches{0};
+   std::condition_variable cv;
+ 
+--- a/core/prefetch/task_scheduler.cpp
++++ b/core/prefetch/task_scheduler.cpp
+@@ -102,9 +102,7 @@
+                                        (task->node->corr_id & 0xffffffff));
+             bool need_remove =
+                 (is_same_node && is_lower_priority) || is_outdate_layers;
+-            if (need_remove)
+-              t->node->exec_state.store(NodeExecState::IDLE,
+-                                        std::memory_order_release);
++            // A queued task has not claimed the node.
+             return need_remove;
+           });
+       unified_queue_[i].erase(it, unified_queue_[i].end());
+@@ -515,7 +513,6 @@
+     }
+ 
+     auto node = task->node;
+-    node->incache_visit_count += 1;
+ 
+     // remove task from the queue
+     for (std::uint32_t i = 0; i < NUM_PRIORITY; ++i) {
+@@ -532,6 +529,14 @@
+ 
+     lock.unlock();
+ 
++    if (!task->on_demand &&
++        !TryClaimBackgroundNode(node->exec_state, node->pending_dispatches,
++                                NodeExecState::PREFETCHING)) {
++      continue;
++    }
++    // Keep the claim until transfer and residency accounting are complete.
++    ReleaseNodeClaim prefetch_claim(task->on_demand ? nullptr : &node->exec_state);
++    node->incache_visit_count += 1;
+     ResidencyTicket residency_ticket;
+     if (!task->on_demand && managed) {
+       residency_ticket = kExpertResidencyManager->BeginAdmission(
+@@ -586,25 +591,9 @@
+ 
+   DLOG_TRACE("SetNodeDevice: task: {}, node: {}", task->DebugString(),
+              node->str());
+-  if (!task->on_demand) {
+-    node->is_prefetching.store(true, std::memory_order_release);
+-    auto expected = NodeExecState::IDLE;
+-    if (!node->exec_state.compare_exchange_strong(
+-            expected, NodeExecState::FETCHING, std::memory_order_acq_rel)) {
+-      node->is_prefetching.store(false, std::memory_order_release);
+-      DLOG_TRACE("SetNodeDevice: task: {}, exec_state not IDLE",
+-                 task->DebugString());
+-      return;
+-    }
+-  }
+-
+   if (node->device.type() == task->dst_device.type()) {
+     DLOG_TRACE("SetNodeDevice: task: {}, skip same device",
+                task->DebugString());
+-    if (!task->on_demand) {
+-      node->exec_state.store(NodeExecState::IDLE, std::memory_order_release);
+-      node->is_prefetching.store(false, std::memory_order_release);
+-    }
+     return;
+   }
+ 
+@@ -620,11 +609,6 @@
+   auto end_time = MCIROSECONDS_SINCE_EPOCH;
+   DLOG_TRACE("SetNodeDevice: task: {}, emplace time {} us", task->DebugString(),
+              end_time - start_time);
+-
+-  if (!task->on_demand) {
+-    node->exec_state.store(NodeExecState::IDLE, std::memory_order_release);
+-    node->is_prefetching.store(false, std::memory_order_release);
+-  }
+ 
+   node->io_state = NODE_STATE_CACHED;
+ 
+@@ -713,11 +697,7 @@
+               auto tensor_id = static_cast<std::uint32_t>(t->node->id);
+               if (keep_tensor_ids.count(tensor_id) > 0) return false;
+               std::int64_t bytes = prefetch_accounting_.CancelQueued(tensor_id);
+-              if (bytes > 0) {
+-                canceled += bytes;
+-                t->node->exec_state.store(NodeExecState::IDLE,
+-                                          std::memory_order_release);
+-              }
++              canceled += bytes;
+               return true;
+             }),
+         queue.end());
+--- a/core/prefetch/expert_residency.cpp
++++ b/core/prefetch/expert_residency.cpp
+@@ -517,13 +517,19 @@
+   GpuState& state = StateFor(pending.gpu_id);
+   ResidencyEntry* victim = FindEntry(state, *pending.reserved_victim_key);
+   if (victim == nullptr || victim->lease_count != 1) return false;
+-  // Under an eviction policy the victim must still be idle: it may have been
+-  // dispatched since BeginAdmission picked it.
+-  if (state.policy && victim->policy_key && !NodeIdle(victim->node)) {
+-    counters_["policy_victims_dispatched"] += 1;
++  // A victim can be routed after it was selected. Claim it before updating
++  // the weight storage and release it after the residency entry is removed.
++  const auto victim_node = victim->node;
++  if (!TryClaimBackgroundNode(victim_node->exec_state,
++                              victim_node->pending_dispatches,
++                              NodeExecState::EVICTING)) {
++    if (state.policy && victim->policy_key) {
++      counters_["policy_victims_dispatched"] += 1;
++    }
+     return false;
+   }
+-  if (transfer_ops_ && !transfer_ops_->MoveToHost(victim->node)) return false;
++  ReleaseNodeClaim victim_claim(&victim_node->exec_state);
++  if (transfer_ops_ && !transfer_ops_->MoveToHost(victim_node)) return false;
+   state.resident_bytes -= victim->bytes;
+   const auto key = victim->key;
+   const auto victim_policy_key = victim->policy_key;
+--- a/core/parallel/expert_dispatcher.h
++++ b/core/parallel/expert_dispatcher.h
+@@ -65,7 +65,7 @@
+     int expert_idx = -1;
+     int gpu_id = -1;
+     bool remote = false;
+-    bool wait_for_prefetch = false;
++    bool wait_for_background = false;
+     ExpertPhase phase = ExpertPhase::MIXED;
+     std::uint64_t invocation_id = 0;
+     // Stamp the creating generation so late workers cannot underflow a failed
+--- a/core/parallel/expert_dispatcher.cpp
++++ b/core/parallel/expert_dispatcher.cpp
+@@ -706,13 +706,13 @@
+   // expert is claimed (no longer idle, so no policy picks it as a victim
+   // while it is in flight) and before the admission a miss causes.
+   {
+-    auto expected = NodeExecState::IDLE;
+-    if (!expert_node->node->exec_state.compare_exchange_strong(
+-            expected, NodeExecState::FETCHING, std::memory_order_acq_rel)) {
+-      if (expert_node->node->is_prefetching.load(std::memory_order_acquire)) {
++    const auto owner = TryClaimNode(expert_node->node->exec_state,
++                                    NodeExecState::FETCHING);
++    if (owner != NodeExecState::IDLE) {
++      if (IsBackgroundNodeOwner(owner)) {
+         expert_node->node->pending_dispatches.fetch_add(
+             1, std::memory_order_acq_rel);
+-        args.wait_for_prefetch = true;
++        args.wait_for_background = true;
+         args.gpu_id = expert_node->node->default_device.index();
+         if (kExpertResidencyManager) {
+           kExpertResidencyManager->RecordRouted(expert_node->node, args.gpu_id);
+@@ -724,7 +724,7 @@
+       DLOG_FATAL(
+           "ExpertDispatcher::Enqueue: exec_state CAS failed (expert_idx ",
+           expert_idx, " layer_idx ", layer_idx, " node ",
+-          expert_node->node->str(), " state=", static_cast<int>(expected), ")");
++          expert_node->node->str(), " state=", static_cast<int>(owner), ")");
+     }
+   }
+   if (kExpertResidencyManager) {
+@@ -1227,22 +1227,21 @@
+       int64_t batch_size = hidden_states_.size(0);
+ 
+       auto expert_node = experts_[expert_idx][layer_idx];
+-      failure.expert_node = expert_node;
+-
+-      if (args.wait_for_prefetch) {
+-        while (expert_node->node->exec_state.load(std::memory_order_acquire) !=
+-                   NodeExecState::IDLE &&
+-               !main_thread_stop_flag_.load(std::memory_order_acquire)) {
++
++      if (args.wait_for_background) {
++        bool claimed = false;
++        while (!main_thread_stop_flag_.load(std::memory_order_acquire)) {
++          if (TryClaimNode(expert_node->node->exec_state,
++                           NodeExecState::FETCHING) == NodeExecState::IDLE) {
++            claimed = true;
++            break;
++          }
+           std::this_thread::sleep_for(std::chrono::microseconds(10));
+-        }
+-        if (main_thread_stop_flag_.load(std::memory_order_acquire)) break;
+-        {
+-          auto expected = NodeExecState::IDLE;
+-          expert_node->node->exec_state.compare_exchange_strong(
+-              expected, NodeExecState::FETCHING, std::memory_order_acq_rel);
+         }
+         expert_node->node->pending_dispatches.fetch_sub(
+             1, std::memory_order_acq_rel);
++        if (!claimed) break;
++        failure.expert_node = expert_node;
+         if (expert_node->node->device.is_cuda()) {
+           expert_node->node->incache_visit_count += 1;
+           expert_node->SetTensorsFromBlob(expert_node->node->device);
+@@ -1281,6 +1280,7 @@
+         }
+       }
+ 
++      failure.expert_node = expert_node;
+       bool cache_hit = expert_node->node->device.is_cuda();
+       const bool managed = kExpertResidencyManager &&
+                            kExpertResidencyManager->ManagedResidency();

@@ -1,0 +1,408 @@
+{
+  "DALI": {
+    "commit": "67a0c9163339e7c994c455c9907b29a4bd3b0714",
+    "files": {
+      "LICENSE": {
+        "path": "execution/aligned_five_v1/vendor/dali/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "README.md": {
+        "path": "execution/aligned_five_v1/vendor/dali/README.md",
+        "sha256": "0919717ef111bcd49ef56b82951c679060bd2b62858b62107cb21cf214481402"
+      },
+      "greedy_cuda/greedy.cpp": {
+        "path": "execution/aligned_five_v1/vendor/dali/greedy_cuda/greedy.cpp",
+        "sha256": "ec899701f61c34d1474a74afb1ebaf59217461f127efe30e8e084822f7a6ddbb"
+      },
+      "greedy_cuda/greedy_kernel.cu": {
+        "path": "execution/aligned_five_v1/vendor/dali/greedy_cuda/greedy_kernel.cu",
+        "sha256": "467baecdcbf175d9acfc2942e410f84a9b283650fc074e54b0bf15eb7cabae18"
+      },
+      "ktransformers/dali/expert_cpugpu.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/dali/expert_cpugpu.py",
+        "sha256": "7527bca779d6e025468e91716b1450bbbebd012fca737448bfbde826c2dac87b"
+      },
+      "ktransformers/dali/expert_pool.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/dali/expert_pool.py",
+        "sha256": "166a5cc801681ec1356446e8d03366837a6af32d7322846933b92a01cf766cfd"
+      },
+      "ktransformers/dali/runtime.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/dali/runtime.py",
+        "sha256": "c83d9508b21aabea4b4513b56887242ff9cf546db83435536b23afcaf7ac00e0"
+      },
+      "ktransformers/dali/util/cache_tool.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/dali/util/cache_tool.py",
+        "sha256": "6397bdf783de1132472baf7d28a141aaf6b355208f6cb5ae9e3f6c0eea905549"
+      },
+      "ktransformers/dali/util/calibrate_res.py": {
+        "path": "execution/wc_author_v2/calibrate_res.py",
+        "sha256": "c71985792d1791a6999fbb0e29922bbf1839898bba1368a19fabda190fa53674"
+      },
+      "ktransformers/dali/util/find_exe_plan.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/dali/util/find_exe_plan.py",
+        "sha256": "8ec3b9c4fb76c69c92acd8a87d8cc8e3dd6cdb8908773f705b26eee60840756d"
+      },
+      "ktransformers/dali/util/prefetch_tool.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/dali/util/prefetch_tool.py",
+        "sha256": "b6825b5809c510f54d3cddbc9fbb68189141b4dfccfd39505f69a6c14a9f9696"
+      },
+      "ktransformers/ktransformers_ext/cuda/binding.cpp": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/binding.cpp",
+        "sha256": "87a89da84c8960753a851fe2559b10ebfde224826eb2dd055795056cdcee6f15"
+      },
+      "ktransformers/ktransformers_ext/cuda/custom_gguf/dequant.cu": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/custom_gguf/dequant.cu",
+        "sha256": "2e7d0ccebe9ef042244bb580dea4591e6a280dcdf79b45b113813aecedd7250e"
+      },
+      "ktransformers/ktransformers_ext/cuda/custom_gguf/ops.h": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/custom_gguf/ops.h",
+        "sha256": "abd111689af06a38919806812ea64919351635cbc073bb937c7cca6cfd1ebe51"
+      },
+      "ktransformers/ktransformers_ext/cuda/gptq_marlin/gptq_marlin.cu": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/gptq_marlin/gptq_marlin.cu",
+        "sha256": "38ed776de79f0a1661d0fd35bcf743388102b19fb529427bbb39cfc986441520"
+      },
+      "ktransformers/ktransformers_ext/cuda/gptq_marlin/gptq_marlin.cuh": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/gptq_marlin/gptq_marlin.cuh",
+        "sha256": "0ce1b95bf71adc86c6d9d91d6c5f1f7f0e277f8c59c95a3882313259a85720fa"
+      },
+      "ktransformers/ktransformers_ext/cuda/gptq_marlin/gptq_marlin_dtypes.cuh": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/gptq_marlin/gptq_marlin_dtypes.cuh",
+        "sha256": "e45773cbd5c6cd87fa746f39febeaa5f5a649ef7444fdb3a20bf2f643c7af97e"
+      },
+      "ktransformers/ktransformers_ext/cuda/gptq_marlin/ops.h": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/ktransformers_ext/cuda/gptq_marlin/ops.h",
+        "sha256": "ca57b47cdd9dad69dad061b6873c863101457fc71195dcfadec87dbdf534b22b"
+      },
+      "ktransformers/operators/attention.py": {
+        "path": "execution/wc_author_v2/attention.py",
+        "sha256": "26fded4d46b27ce4ba27adc128de26b3712ffd331bc261fae736c1ca3d44aa30"
+      },
+      "ktransformers/warm_up.py": {
+        "path": "execution/aligned_five_v1/vendor/dali/ktransformers/warm_up.py",
+        "sha256": "500b692c996853be92fadf74315a71dd57921b5c50e8abe454dbd7e8f07a7de0"
+      }
+    },
+    "repository": "weihai-98/DALI"
+  },
+  "FATE": {
+    "commit": "f7c0eebc9648b0335c2f18a85acf88a438096480",
+    "files": {
+      "LICENSE": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/LICENSE",
+        "sha256": "8c7c4e1b85cfdcf40dbdd68232e87c46345363750d436008d90b17c0d007d0b5"
+      },
+      "__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/__init__.py",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "dataset.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/dataset.py",
+        "sha256": "343c3b4752535eecf5a6225426152252ae39ff0c687ad66993a190d52adbbd56"
+      },
+      "expert_ARC_cache.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/expert_ARC_cache.py",
+        "sha256": "93e00929b2ca6cd6cbfb7dd9baa19b9200950f6a76bf03d711e2e05e0ec29de9"
+      },
+      "main.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/main.py",
+        "sha256": "55cfd780062e455551eb80a3c7c51883ff1245caa19860c0a8a33ab5f657e0f6"
+      },
+      "models/DeepSeekMoE/configuration_deepseek.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/DeepSeekMoE/configuration_deepseek.py",
+        "sha256": "5bf3b0cca71d262919d569e312aaf20ef4b20e824ec00ebc36f908272c7d486f"
+      },
+      "models/DeepSeekMoE/modeling_deepseek.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/DeepSeekMoE/modeling_deepseek.py",
+        "sha256": "b261ba9da4c519940098cdcb2c02e057896dc7a2d32c33a3e7450803d3ab3778"
+      },
+      "models/DeepSeekMoE/modeling_deepseek_time.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/DeepSeekMoE/modeling_deepseek_time.py",
+        "sha256": "272765d99040605b94ca7a405664d8a9fb4a5f1fd6b4f0e0e7cd1e48a03ee547"
+      },
+      "models/Mixtral/configuration_mixtral.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/Mixtral/configuration_mixtral.py",
+        "sha256": "02c69be45fd81a24b3098fbfc593a655e92101f84d33a19ca2e4d047ac7ec797"
+      },
+      "models/Mixtral/modeling_mixtral.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/Mixtral/modeling_mixtral.py",
+        "sha256": "d046bf7cf651eee0cb370145415944ae6395b7a2475af38c95928300074b8750"
+      },
+      "models/Mixtral/modeling_mixtral_time.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/Mixtral/modeling_mixtral_time.py",
+        "sha256": "d061017cc5f08e5f03164573b44aaa558a73cb6192ca94f681011666be33055a"
+      },
+      "models/Qwen/configuration_qwen.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/Qwen/configuration_qwen.py",
+        "sha256": "354e81de48a22558ae8b4341df3d7983a2053d6132f24c000e941ac80df8caec"
+      },
+      "models/Qwen/modeling_qwen_moe.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/Qwen/modeling_qwen_moe.py",
+        "sha256": "6b00292812d24f189fcfc4fce9fd808c90924100a3015c7b2800aa44ee8adf55"
+      },
+      "models/Qwen/modeling_qwen_moe_time.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/models/Qwen/modeling_qwen_moe_time.py",
+        "sha256": "f9f2d31f8f58f206f18b190618ad0bd451274e957b7802759b6a921fc7d9550e"
+      },
+      "quantizer.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/quantizer.py",
+        "sha256": "a753197f1383e6d5ea27ba3a1daf7d16c027b22565d581ac7a31165c83bce77c"
+      },
+      "utils/bit_pack.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/utils/bit_pack.py",
+        "sha256": "30eb5dca8daec54f340741e520a7d7c5b9bd8d0dbd1d0e476d9323ada6eff0d7"
+      },
+      "utils/memory_cost.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/utils/memory_cost.py",
+        "sha256": "aa3f3d8fb7149a292185387462d9370d27df986e71af0e58db4b6c2925b06641"
+      },
+      "utils/prefetch_k.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/utils/prefetch_k.py",
+        "sha256": "95bbfe96bf45fb03f0073a536d47dac6ec06e8c977c807161d89812e937540df"
+      },
+      "utils/utils.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/utils/utils.py",
+        "sha256": "b2ac55fe069028a371ac90fd666b4883e49df3ccbb56cecdda8901bdafbb8a5e"
+      },
+      "weights_download.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/Fate_open-f7c0eebc9648b0335c2f18a85acf88a438096480/weights_download.py",
+        "sha256": "c790e9646bdf2f189edad5f9a0e0e285ce150d17f578fa87b2031dfaccbc5df6"
+      }
+    },
+    "repository": "FFFzy/Fate_open"
+  },
+  "FineMoE": {
+    "commit": "80717e96e6f52aaad6032b8844d6973a2daccca6",
+    "files": {
+      "LICENSE": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/LICENSE",
+        "sha256": "9a939c11a1ecf3cc02d8edf92f74173ab1688764c82f9ce3e83faa07a9c2a875"
+      },
+      "MANIFEST.in": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/MANIFEST.in",
+        "sha256": "c6b0175192030068c06b7192c36299035f9ce277c52657e3eed7e120ef4df52e"
+      },
+      "README.md": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/README.md",
+        "sha256": "63c1dd74809897312c20d26cc662fb53d149cd61a25d9e77f95027509bfb6d8a"
+      },
+      "finemoe/__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/__init__.py",
+        "sha256": "c665c935efa4d015df613b1f31dc3be1af10ea36cd3773ecefa26247423b404c"
+      },
+      "finemoe/csrc/bindings.cpp": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/csrc/bindings.cpp",
+        "sha256": "723127e2b60f216b9b9d29a72573f6d1a1f298683b096791fe57af0b737304d8"
+      },
+      "finemoe/csrc/cache.cpp": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/csrc/cache.cpp",
+        "sha256": "2460079c6aa085bfa13702f6dbf73e27e01a65b8ebb04fbcfd1ffd186928ee01"
+      },
+      "finemoe/csrc/cache.h": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/csrc/cache.h",
+        "sha256": "44a4909f52b36c426537a05619a4914aeda85720d5f3192cdc69fc6741325d0c"
+      },
+      "finemoe/csrc/cuda_runtime.h": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/csrc/cuda_runtime.h",
+        "sha256": "251b06ea5051b726539adee536fff394bc9e720e25c0cfe76a6922e3466151f5"
+      },
+      "finemoe/entrypoints/__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/entrypoints/__init__.py",
+        "sha256": "b8e76e8c5c176d6e78728cbf6a77a01c804990d7b071766e5667838e5bcc54c5"
+      },
+      "finemoe/entrypoints/big_modeling.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/entrypoints/big_modeling.py",
+        "sha256": "9d103b7aeecd2c565fbb2c9d93d6c4cc7fe4c5d90b0a720fd22783526316fa5f"
+      },
+      "finemoe/kernels/__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/kernels/__init__.py",
+        "sha256": "94e52967e70da54b2d018239a875779ea6ddcfb04e16b729243d8632ae78deb5"
+      },
+      "finemoe/kernels/experts.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/kernels/experts.py",
+        "sha256": "33c5169fd3341c29d62c3c765e9faa45c194f0e8229f442e147d9108d1b24da0"
+      },
+      "finemoe/kernels/predictor.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/kernels/predictor.py",
+        "sha256": "d2972e1bc0c93d46fb7374f1470e0aa8a3f22c125c6d1ec68096be2d3c216e95"
+      },
+      "finemoe/memory/__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/memory/__init__.py",
+        "sha256": "5568baaa312f90febd9388138ee7e90c7cc1bac49af0f83a93a762554d1132a9"
+      },
+      "finemoe/memory/expert_entry.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/memory/expert_entry.py",
+        "sha256": "f11ac6a5814b3a130f21a2d6d9a38a709bc75f958d75cdcde0293a77f732e23e"
+      },
+      "finemoe/memory/expert_map.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/memory/expert_map.py",
+        "sha256": "02c0ec8e065fbe35da85a30dd6c7bfada1afce50eab0ef45fc29cafe70993db0"
+      },
+      "finemoe/memory/expert_tracer.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/memory/expert_tracer.py",
+        "sha256": "1f31cc6b43901fb6a6c9060af038f6fc2a7bda86eda514bbd1e9cfa35c22d545"
+      },
+      "finemoe/models/__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/models/__init__.py",
+        "sha256": "c8878c984164be889d93b8e36395df74b5b6c4e859c633d731838ab22ac13bca"
+      },
+      "finemoe/models/attention_qwen.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/models/attention_qwen.py",
+        "sha256": "72661284b95489ecd527fb83d45ab6f6b69d50d125bfb8380e88fb3c937ac3c6"
+      },
+      "finemoe/models/linear_qwen.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/models/linear_qwen.py",
+        "sha256": "d67e62920480ec45a7adb1625a56a8a3a5ea078a76b478c24ff657979487f5b1"
+      },
+      "finemoe/models/sparse_qwen.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/models/sparse_qwen.py",
+        "sha256": "9bcff9f17aee057d750b9bc0734b907e0b5cfd4e002dfc98f304e6e58e643e75"
+      },
+      "finemoe/runtime/__init__.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/__init__.py",
+        "sha256": "c9da4005794d29f2f561b25ba4dbaaea21ce83c2ecd24ecc6c24efae80a6d93e"
+      },
+      "finemoe/runtime/checkpoint.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/checkpoint.py",
+        "sha256": "1d003f9c4cfe367fbeb5983948cdcefc2ebf3897b9e811102949de1de6aaa921"
+      },
+      "finemoe/runtime/config.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/config.py",
+        "sha256": "6e8c1dfaa46dfa9649234e32777186420bbd86f64f06e2d01f1e0c8cf3287287"
+      },
+      "finemoe/runtime/cuda_predictor.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/cuda_predictor.py",
+        "sha256": "1510825f03080970582d7b457ea59faabab59be849401dfbec1e277f9a3ae679"
+      },
+      "finemoe/runtime/expert_cache.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/expert_cache.py",
+        "sha256": "69f4ada6aac8a59f662047f5389006575327d616fdbc06eb47c05e1632ed5847"
+      },
+      "finemoe/runtime/model_offload.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/model_offload.py",
+        "sha256": "d6a19dc38845948da7d7fb687fb0df5cb60abab137269c2f3295e937e0d54b72"
+      },
+      "finemoe/runtime/placement.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/placement.py",
+        "sha256": "6412f94b652524e584f3a454e7f89eb82e0469a2c9ef72dcbb8704315ae4794b"
+      },
+      "finemoe/runtime/predictor.py": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/finemoe/runtime/predictor.py",
+        "sha256": "42b5cef3bb1e6b656cf3459c16a0193048b456b7e6a231314b062f09a4fd28f2"
+      },
+      "pyproject.toml": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/pyproject.toml",
+        "sha256": "d3b5b28e6d0e08c76f320e1e891137cfac1e3276cca72ce05cd99b365e4243e0"
+      },
+      "uv.lock": {
+        "path": "execution/deepseek_native_baselines_13g_v1/upstream/FineMoE-EuroSys26-80717e96e6f52aaad6032b8844d6973a2daccca6/uv.lock",
+        "sha256": "4ac97570d86ade6395d0247c2b611e1ff2133b01fdb01f7339d84fd2a2113b55"
+      }
+    },
+    "repository": "IntelliSys-Lab/FineMoE-EuroSys26"
+  },
+  "HQQ": {
+    "commit": "37502bea31f2969c6680c0c4a88ca74b3bb234a5",
+    "files": {
+      "LICENSE": {
+        "path": "project/vendor/mixtral_offloading/upstream/hqq/LICENSE",
+        "sha256": "2d0157263453efd7eb4c4f996a8ed8051ea72ddce9057c2520a0e45d776dde35"
+      },
+      "hqq/core/bitpack.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/hqq/bitpack.py",
+        "sha256": "e47e7d749885e37800f905b127c2410d64f0a2f355985e1b2242387e0321278c"
+      },
+      "hqq/core/optimize.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/hqq/optimize.py",
+        "sha256": "097a8fac2da94ee61dd84aec858836a45ade87e38c1d317cfece150c965f1f92"
+      },
+      "hqq/core/quantize.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/hqq/quantize.py",
+        "sha256": "56917e05ef5789b1c337b902a7931cd13dc9366025893713edc8f1c0900d5dba"
+      }
+    },
+    "repository": "mobiusml/hqq"
+  },
+  "Mixtral": {
+    "commit": "ce545188b804238f0b23a59fc45e6a8f8b390c40",
+    "files": {
+      "LICENSE": {
+        "path": "project/vendor/mixtral_offloading/upstream/LICENSE",
+        "sha256": "c7e0815283bc902f83b0eb0422b70baa61bcedb1d1ec8dbde4aec659974bd357"
+      },
+      "src/custom_layers.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/src/custom_layers.py",
+        "sha256": "d2ba9efcd75ff36fa4125863db8b832d6ad26b6dd023ee82b8ffed7f5a725382"
+      },
+      "src/expert_cache.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/src/expert_cache.py",
+        "sha256": "b36aba1627391765ce33a2dd6aecc3ce755b4ccce0f528cdcedd6fadb8ed4141"
+      },
+      "src/expert_wrapper.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/src/expert_wrapper.py",
+        "sha256": "78853ab2c086d6db693e420962b52a3acd0b9dbea860ca2871a08bee3457e093"
+      },
+      "src/packing.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/src/packing.py",
+        "sha256": "03f6dd07e36482fe1d61e3d8494560070d264f9b90d48ada0b1b4c0e238e2713"
+      },
+      "src/triton_kernels.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/src/triton_kernels.py",
+        "sha256": "1caee8722173dec901214bf56fc15797ae146c1cc458c4ecbc24db9aa128aa87"
+      },
+      "src/utils.py": {
+        "path": "project/vendor/mixtral_offloading/upstream/src/utils.py",
+        "sha256": "7cfc912ceaea89750934f622fb91da2f7bc0473aac0979abe32e1dd564d1eb6e"
+      }
+    },
+    "repository": "dvmazur/mixtral-offloading"
+  },
+  "ProMoE": {
+    "commit": "022f8b22dc11c5fdfbbcee831f6628c14bccf6dd",
+    "files": {
+      "src/cpp_worker/cache.cpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/cache.cpp",
+        "sha256": "4424643b10e3a2c217885e6a239488cca1c0ac2aed81f0a2d7406ac7560491cb"
+      },
+      "src/cpp_worker/cache.hpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/cache.hpp",
+        "sha256": "e7ef7c18167d79805625fa32d6544e8443291873c101ce5768ee17c3af705247"
+      },
+      "src/cpp_worker/predictor.cpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/predictor.cpp",
+        "sha256": "3f4dcb24bd315c30dbb5f4df580695622ea2926f539b376cd494b769beb96426"
+      },
+      "src/cpp_worker/predictor.hpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/predictor.hpp",
+        "sha256": "01e3fccfbcc4a72e92854ebb1cefb6ddd3e9d68f0d11234084105569d9473056"
+      },
+      "src/cpp_worker/prefetcher.cpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/prefetcher.cpp",
+        "sha256": "202c1791a030f2a1d2604667a02521e4633456f456cc897b5b08b9d42bdbceae"
+      },
+      "src/cpp_worker/prefetcher.hpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/prefetcher.hpp",
+        "sha256": "b3d4aaea29551173bc242deb663ecf0fd82e591cc35642b446ce7a366813eccc"
+      },
+      "src/cpp_worker/utils.hpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/utils.hpp",
+        "sha256": "7794751c3d94cfac6a9a4df0502145150f348383869f9a419abd87b008e0863f"
+      },
+      "src/cpp_worker/worker.hpp": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/src/cpp_worker/worker.hpp",
+        "sha256": "b2639d511d1a86331246ee1573268e763a47cb00ddf1171e46ed664008a8dd80"
+      }
+    },
+    "repository": "promoe-opensource/promoe"
+  },
+  "ProMoE-trainer": {
+    "commit": "a3643fc81fc321289f71bff22023cb76dc83654e",
+    "files": {
+      "train-predict-model/train_predict_model.py": {
+        "path": "execution/wc_author_v2/promoe-022f8b22dc11c5fdfbbcee831f6628c14bccf6dd/train_predict_model.py",
+        "sha256": "0cd4746cedd620f0974767c0de8162db0732212644f48f225ccdd72496b7c4dd"
+      }
+    },
+    "repository": "promoe-opensource/sparse-llm-cache-scripts"
+  }
+}

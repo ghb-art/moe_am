@@ -1,0 +1,45 @@
+{
+  "DALI": {
+    "legacy_packages": {
+      "PuLP": "2.9.0",
+      "fire": "0.7.1",
+      "huggingface_hub": "0.35.3",
+      "nvidia_cuda_cccl": "13.0.85",
+      "nvidia_cuda_crt": "13.0.88",
+      "nvidia_cuda_nvcc": "13.0.88",
+      "nvidia_cuda_runtime": "13.0.96",
+      "nvidia_nvvm": "13.0.88",
+      "protobuf": "7.36.2",
+      "rich": "15.0.0",
+      "termcolor": "3.3.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.19.1",
+      "transformers": "4.43.2"
+    },
+    "sha256": {
+      "DALI-1.zip": "065c5107dcf43d6921ae8b93d59b84c802cdd6712e8bf52898fa754c6c252c5e",
+      "KTransformersOps.so": "2135827b4c328571b0496944ee17d049b873e6fe90eed98149e6ba43b3a49cf0",
+      "base-q4_0.gguf": "32b418139feaa25d663de0f7c6a1d62359a9f7c15465d8b3c93d7c4a2fd08bee",
+      "build-cuda.py": "6f91ab31bc3afb5b30245c8e2741800bed5c24187435b261d46eaee48c402cce",
+      "cpuinfer_ext.cpython-312-x86_64-linux-gnu.so": "e49815face09990e54157db2550adcb23f8d933160d2ffc64aaf30000197ddf1",
+      "dali_quiet_bf16.so": "75d94e880c9f7357512cc2c6372a03d2ae199eb2870615f7e9bdff42a74cc9ad",
+      "greedy_cuda.so": "13a7c35830ab4d3b2c9dcc4e199d4569f29af410728a700c9a235ad2faa4ab97",
+      "libllama.so": "319bc6744f72483bce1a30a735af8d6aa1959f3aeb974de700ca371cf0b56db2",
+      "moe.cpp": "004593937c54b4aec10990dd57efa4bcdb980de8036fd1e65dd7bcaeafc144d9"
+    }
+  },
+  "FineMoE": {
+    "dependencies": {
+      "accelerate": "1.15.0",
+      "fla-core": "0.5.2",
+      "flash-linear-attention": "0.5.2",
+      "tokenizers": "0.23.2",
+      "transformers": "5.17.0"
+    },
+    "sha256": {
+      "DeepSeek-_cache.so": "057248a8da33ddb35281367d5513ac13f1671579d483085b9fb3d69c16acc6ee",
+      "DeepSeek-cache.cpp": "21a3549c93b3b7744d126286e2d763dcdf957b5f36035a0b61af58ec9d53a28c",
+      "Qwen-_cache.so": "ee9457cf16bbbf8bb423daf82ec532d30a3c35b4f307915fa590f1aafe7c7a58"
+    }
+  }
+}

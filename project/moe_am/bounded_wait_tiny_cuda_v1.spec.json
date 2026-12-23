@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "gpu_slot_count": 8,
+  "pinned_staging_count": 2,
+  "scratch_tensor_limit": 2,
+  "slot_shape": [1024],
+  "slot_dtype": "int32",
+  "stream_roles": ["owner_compute", "delayed_compute", "host_to_device"],
+  "cuda_sleep_cycles": 100000000,
+  "device_wide_limit_bytes": 13000000000,
+  "native_batch_size": 6,
+  "full_model_weights_loaded": false,
+  "timing_claim": false
+}

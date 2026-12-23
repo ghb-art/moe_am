@@ -1,0 +1,416 @@
+"""Resumable, guarded real-request LRU vs LocalFirst timing worker.
+
+Import is inert. Each trial starts with an empty fixed-size expert cache;
+prefill populates it and decode keeps that exact cache. Prediction never
+changes native Gate/experts. Saved old outputs are used solely to validate
+greedy tokens; previous trajectories are used only by the leave-group-out
+history index. No full branch tracing or oracle routing occurs while timing.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import random
+import resource
+import tempfile
+import time
+from pathlib import Path
+
+from .common import atomic_json, check_lease, now, read_json, sha_file
+from .local_single_pipeline import REVISION, budget, check_worker_receipt, validate_config, verify
+from .deepseek_13gb_native_smoke_v5 import (TOTAL_LIMIT_BYTES, EXPERT_BYTES, SampledMemoryGuard,
+    nvml_compute_processes, validate_cap_probe_prior)
+from .cuda_driver_uuid import verify_current_cuda_uuid
+
+ROOT = Path('/opt/moe/data/results/deepseek_13gb_lru_timing_v1')
+STAGE = 'lru_first_timing'
+SMOKE_STAGE = 'lru_timing_smoke'
+SOURCE = Path('/opt/moe/data/results/deepseek_five_core_comparison_v1')
+MANIFEST = SOURCE/'source_manifest.json'
+SMOKE_ROOT = Path('/opt/moe/data/results/deepseek_13gb_local_prefetch_smoke_v2')
+SMOKE_STAGE = 'local_first_prefetch_smoke'
+POLICIES = {'lru':0, 'lru_local1':1, 'lru_local2':2, 'lru_local3':3}
+RESERVED_SEGMENTED = frozenset({'segmented', 'segmented_local1'})
+STATS = ('demand_hits','demand_inflight_hits','demand_misses','prefetch_started',
+         'prefetch_skipped','evictions','transfer_waits')
+
+
+class ProcessSamples:
+    """Preserve NVML compute-process samples without assuming PID translation."""
+    def __init__(self, snapshot=nvml_compute_processes, *, maximum=50000):
+        if not callable(snapshot) or type(maximum) is not int or maximum < 1:
+            raise ValueError('Invalid process sampling policy')
+        self.snapshot=snapshot;self.maximum=maximum;self.samples=[]
+    def __call__(self):
+        processes=self.snapshot()
+        if len(self.samples)>=self.maximum:
+            raise RuntimeError('NVML process sample budget reached')
+        self.samples.append({'observed_at':now(),'processes':processes})
+        return processes
+
+
+class DeviceSamples:
+    """Preserve the same global NVML observations used by the hard stop."""
+    def __init__(self, snapshot, *, maximum=50000):
+        if not callable(snapshot) or type(maximum) is not int or maximum < 1:
+            raise ValueError('Invalid device sampling policy')
+        self.snapshot=snapshot;self.maximum=maximum;self.samples=[]
+    def __call__(self):
+        sample=self.snapshot()
+        if len(self.samples)>=self.maximum:raise RuntimeError('NVML device sample budget reached')
+        self.samples.append(sample)
+        return sample
+
+
+def schedule(ids, policies, rounds=3, seed=17):
+    if (not isinstance(ids,list) or len(ids)!=5 or len(set(ids))!=5
+            or not isinstance(policies,list) or len(policies)<2 or len(set(policies))!=len(policies)
+            or any(p not in POLICIES for p in policies) or 'lru' not in policies
+            or type(rounds) is not int or rounds<3 or type(seed) is not int):
+        raise ValueError('Expected five unique requests, supported policies, and at least three rounds')
+    order=policies[:];random.Random(seed).shuffle(order);result=[]
+    for r in range(rounds):
+        for i,rid in enumerate(ids):
+            offset=(r+i)%len(order)
+            for policy in order[offset:]+order[:offset]:
+                result.append({'request_id':rid,'round':r,'policy':policy})
+    return result
+
+
+def cache_stats_delta(before,after):
+    out={}
+    for name in STATS:
+        x,y=before.get(name),after.get(name)
+        if type(x) is not int or type(y) is not int or x<0 or y<x:
+            raise ValueError('Cache counters are invalid or decreasing: '+name)
+        out[name]=y-x
+    if out['demand_inflight_hits']>out['demand_hits']:
+        raise ValueError('In-flight hits exceed all demand hits')
+    out['demand_ready_hits']=out['demand_hits']-out['demand_inflight_hits']
+    return out
+
+
+def stop_reason(tokens,eos_ids,max_new):
+    if not tokens:raise ValueError('Generated output is empty')
+    if tokens[-1] in eos_ids:return 'eos'
+    if len(tokens)==max_new:return 'max_new_tokens'
+    return 'other'
+
+
+def trial_key(job):
+    return hashlib.sha256(json.dumps(job,sort_keys=True,separators=(',',':')).encode()).hexdigest()[:24]
+
+
+def checked_trial(folder,identity,job):
+    folder=Path(folder);marker=folder/'complete.json'
+    if not marker.exists():return None
+    receipt=read_json(marker);data=folder/'trial.json'
+    if (receipt.get('passed') is not True or receipt.get('identity')!=identity or receipt.get('job')!=job
+            or not data.is_file() or data.is_symlink() or receipt.get('sha256')!=sha_file(data)):
+        raise ValueError('Completed trial receipt or content differs')
+    result=read_json(data)
+    if result.get('job')!=job or result.get('tokens_equal_saved') is not True:
+        raise ValueError('Completed trial is not a verified full request')
+    return result
+
+
+def rss():
+    result={'peak_rss_kib':int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)}
+    for path,key in (('/proc/self/status','rss_kib'),('/proc/self/smaps_rollup','pss_kib')):
+        prefix='VmRSS:' if key=='rss_kib' else 'Pss:'
+        try:
+            lines=Path(path).read_text().splitlines()
+            result[key]=int(next(x for x in lines if x.startswith(prefix)).split()[1])
+        except (OSError,ValueError,StopIteration,IndexError): result[key]=None
+    return result
+
+
+def array_bytes(value):
+    if isinstance(value,dict):return sum(array_bytes(x) for x in value.values())
+    if isinstance(value,(list,tuple)):return sum(array_bytes(x) for x in value)
+    return int(getattr(value,'nbytes',0))
+
+
+def atomic_csv(path, fieldnames, rows):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    fd,tmp=tempfile.mkstemp(prefix='.'+path.name,dir=path.parent)
+    try:
+        with os.fdopen(fd,'w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=fieldnames);writer.writeheader();writer.writerows(rows)
+            stream.flush();os.fsync(stream.fileno())
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
+
+
+def trial_table_rows(results):
+    rows=[]
+    for result in results:
+        stats=result['decode_expert_demand'];gpu=result['gpu_after']
+        rows.append({'request_id':result['job']['request_id'],'round':result['job']['round'],
+            'policy':result['job']['policy'],'request_ms':result['request_wall_ns']/1e6,
+            'prefill_ms':result['prefill_ns']/1e6,'decode_ms':result['decode_ns']/1e6,
+            'decode_forwards':result['decode_forwards'],
+            'ms_per_decode':result['decode_ns']/1e6/result['decode_forwards'] if result['decode_forwards'] else '',
+            'cache_setup_ms':result['cache_setup_ns']/1e6,'ready_hits':stats['demand_ready_hits'],
+            'inflight_hits':stats['demand_inflight_hits'],'misses':stats['demand_misses'],
+            'prefetch_started':stats['prefetch_started'],'prefetch_skipped':stats['prefetch_skipped'],
+            'gpu_peak_allocated_bytes':gpu['peak_allocated'],'gpu_peak_reserved_bytes':gpu['peak_reserved']})
+    return rows
+
+
+def validate_sources(record):
+    inputs=record.get('inputs',{});source_config=SMOKE_ROOT/'run_config.json'
+    old=read_json(source_config);verify(old,SMOKE_ROOT)
+    receipt=check_worker_receipt(SMOKE_ROOT,SMOKE_STAGE,old['identity'])
+    summary_path=SMOKE_ROOT/SMOKE_STAGE/'summary.json';summary=read_json(summary_path)
+    for path in (source_config,receipt,summary_path,MANIFEST):
+        if path.is_symlink() or inputs.get(str(path))!=sha_file(path):
+            raise ValueError('Prerequisite is not SHA-bound: '+str(path))
+    policies=summary.get('policies',[])
+    if (summary.get('passed') is not True or len(policies)!=4
+            or {x.get('policy') for x in policies}!={'demand_only','local_first_1','local_first_2','local_first_3'}
+            or any(x.get('old_local_prediction_checks')!=75 for x in policies if x.get('policy')!='demand_only')):
+        raise ValueError('Four-policy real-model correctness smoke did not pass')
+    manifest=read_json(MANIFEST)
+    if (manifest.get('passed') is not True or manifest.get('model_revision')!=REVISION
+            or manifest.get('model_path')!=record.get('model_path') or manifest.get('request_count')!=50
+            or len(manifest.get('traces',[]))!=50):
+        raise ValueError('Fixed 50-request history manifest differs')
+    prompt_path=Path(manifest['prompt_path'])
+    if (prompt_path.is_symlink() or inputs.get(str(prompt_path))!=sha_file(prompt_path)
+            or manifest.get('prompts_sha256')!=sha_file(prompt_path)):
+        raise ValueError('Original prompt bytes differ')
+    rows={}
+    for line in prompt_path.read_text().splitlines():
+        if not line.strip():continue
+        row=json.loads(line);rid=row.get('id')
+        if rid in rows or not isinstance(rid,str) or not isinstance(row.get('prompt'),str):
+            raise ValueError('Malformed or duplicate prompt')
+        if hashlib.sha256(row['prompt'].encode()).hexdigest()!=row.get('text_sha256'):
+            raise ValueError('Prompt text hash differs')
+        rows[rid]=row
+    metas={};seen=set()
+    for item in manifest['traces']:
+        rid=item['id']
+        if rid in seen or not item.get('document_group'):raise ValueError('Duplicate history identity/group')
+        seen.add(rid)
+        for key,hashkey in (('metadata_path','metadata_sha256'),('trace_path','trace_sha256')):
+            path=Path(item[key]);expected=item[hashkey]
+            if path.is_symlink() or inputs.get(str(path))!=expected or sha_file(path)!=expected:
+                raise ValueError('Frozen history source differs: '+str(path))
+        if rid in manifest['timing_request_ids']:
+            meta=read_json(item['metadata_path'])
+            if (meta.get('passed') is not True or meta.get('id')!=rid or rid not in rows
+                    or meta.get('n_decode')!=len(meta.get('generated_token_ids',[]))-1
+                    or not isinstance(meta.get('input_ids'),list)):
+                raise ValueError('Timing request metadata is incomplete')
+            metas[rid]=meta
+    ids=manifest.get('timing_request_ids')
+    if not isinstance(ids,list) or len(ids)!=5 or len(set(ids))!=5 or set(ids)!=set(metas):
+        raise ValueError('Fixed five timing IDs differ')
+    return manifest,rows,metas,ids
+
+
+def _measure_one(job,model,tokenizer,layout,plan,cap,move,index,history_by_id,rows,metas,guard,
+                 *,identity,execution,warmup=False):
+    import torch
+    from .deepseek_13gb_assembly_v2 import CachedExpertForwardContext,allocate_expert_cache
+    from .deepseek_13gb_local_prefetch import LocalFirstPrefetch
+    policy=job['policy'];rid=job['request_id'];limit=POLICIES[policy];row=rows[rid];meta=metas[rid]
+    expected=meta['generated_token_ids'];maximum=4 if warmup else 65
+    torch.cuda.synchronize();guard();torch.cuda.reset_peak_memory_stats()
+    mem_before=rss();before_alloc=int(torch.cuda.memory_allocated());before_res=int(torch.cuda.memory_reserved())
+    t0=time.perf_counter_ns()
+    ids=tokenizer.encode(row['prompt'],add_special_tokens=True,truncation=False)
+    if ids!=meta['input_ids'] or len(ids)!=meta['prompt_length']:
+        raise ValueError('Real tokenizer does not reproduce saved input IDs')
+    t_tokenized=time.perf_counter_ns();check_lease(guard.lease_path)
+    cache,_=allocate_expert_cache(model,layout,'cuda:0',plan=plan,allocator_receipt=cap,
+                                   move_receipt=move,observe=guard)
+    if cache._by_key:raise RuntimeError('Each prefill must start with a cold expert cache')
+    cache_setup_ns=time.perf_counter_ns()-t_tokenized
+    predictor=index.for_request({'id':rid,'document_group':history_by_id[rid]['document_group']},capacity=64) if limit else None
+    predictor_memory = None if predictor is None else {'offline_bytes':array_bytes(predictor.offline),
+                                                         'online_bytes':array_bytes(predictor.online)}
+    observer=LocalFirstPrefetch(predictor,cache,limit=limit,observe=guard).attach(model)
+    tokens=[];token_rows=[];past=None;events=[]
+    inputs=torch.tensor([ids],dtype=torch.long,device='cuda:0');mask=torch.ones_like(inputs)
+    try:
+        with torch.inference_mode(),CachedExpertForwardContext(model,cache,layout=layout):
+            t_prefill=time.perf_counter_ns()
+            output=model(input_ids=inputs,attention_mask=mask,use_cache=True);past=output.past_key_values
+            first=int(output.logits[:,-1,:].argmax(dim=-1).item())
+            prefill_end=time.perf_counter_ns()
+            if first!=expected[0]:raise ValueError('Prefill generated token differs from saved greedy reference')
+            tokens.append(first);prefill_stats=dict(cache.stats);resident_after_prefill=len(cache._by_key)
+            if not resident_after_prefill:raise RuntimeError('Prefill did not leave a warm cache')
+            eos=model.generation_config.eos_token_id
+            eos_ids=set(eos if isinstance(eos,(list,tuple)) else [eos]) if eos is not None else set()
+            t_decode=time.perf_counter_ns();step=0
+            while len(tokens)<maximum and tokens[-1] not in eos_ids:
+                guard();stats_before=dict(cache.stats);t_step=time.perf_counter_ns()
+                observer.begin_decode(step);token=torch.tensor([[tokens[-1]]],dtype=torch.long,device='cuda:0')
+                mask=torch.ones((1,len(ids)+step+1),dtype=torch.long,device='cuda:0')
+                output=model(input_ids=token,attention_mask=mask,past_key_values=past,use_cache=True)
+                past=output.past_key_values;generated=int(output.logits[:,-1,:].argmax(dim=-1).item())
+                if step+1>=len(expected) or generated!=expected[step+1]:
+                    raise ValueError('Greedy generated token differs from saved reference')
+                tokens.append(generated);t_maintain=time.perf_counter_ns();parts=observer.finish_decode()
+                maintenance_ns=time.perf_counter_ns()-t_maintain
+                event_predict_ns=sum(x['prediction_cpu_ready_ns'] for x in parts)
+                event_prefetch_ns=sum(x['prefetch_submission_ns'] for x in parts)
+                stats=cache_stats_delta(stats_before,cache.stats)
+                if stats['demand_hits']+stats['demand_misses']!=26*6:
+                    raise RuntimeError('Single-token native expert demand count differs from 26×Top6')
+                token_rows.append({'decode_step':step,'token_wall_ns':time.perf_counter_ns()-t_step,
+                    'prediction_cpu_ready_sum_ns':event_predict_ns,'prefetch_submit_sum_ns':event_prefetch_ns,
+                    'history_commit_ns':maintenance_ns,'native_expert_demand':stats})
+                events.extend(parts);step+=1
+            torch.cuda.synchronize();decode_end=time.perf_counter_ns()
+        observer.detach();text=tokenizer.decode(tokens,skip_special_tokens=True)
+        finished=time.perf_counter_ns()
+        if tokens!=expected[:len(tokens)]:raise ValueError('Generated token sequence mismatch')
+        if not warmup and (tokens!=expected or stop_reason(tokens,eos_ids,maximum)!=meta['stop_reason']):
+            raise ValueError('Full token sequence or stopping reason differs')
+        stats_total=cache_stats_delta({x:0 for x in STATS},cache.stats)
+        return {'job':job,'tokens_equal_saved':True,'generated_token_ids':tokens,
+            'stop_reason':'warmup_prefix' if warmup else meta['stop_reason'],
+            'request_wall_ns':finished-t0,'tokenize_ns':t_tokenized-t0,'cache_setup_ns':cache_setup_ns,
+            'prefill_ns':prefill_end-t_prefill,'decode_ns':decode_end-t_decode,'decode_forwards':step,
+            'post_decode_to_text_ready_ns':finished-decode_end,'resident_after_prefill':resident_after_prefill,
+            'prefill_expert_demand':cache_stats_delta({x:0 for x in STATS},prefill_stats),
+            'decode_expert_demand':cache_stats_delta(prefill_stats,cache.stats),'all_expert_demand':stats_total,
+            'token_rows':token_rows,'prediction_events':events,
+            'request_predictor_memory':predictor_memory,
+            'cpu_before':mem_before,'cpu_after':rss(),'gpu_before':{'allocated':before_alloc,'reserved':before_res},
+            'gpu_after':{'allocated':int(torch.cuda.memory_allocated()),'reserved':int(torch.cuda.memory_reserved()),
+                'peak_allocated':int(torch.cuda.max_memory_allocated()),'peak_reserved':int(torch.cuda.max_memory_reserved())}}
+    finally:
+        observer.detach()
+
+
+def run(job):
+    stage=job.get('stage')
+    if (stage not in (SMOKE_STAGE,STAGE) or job.get('gpu') is not True or not job.get('lease_path')
+            or Path(job.get('output_dir','')).resolve()!=ROOT.resolve() or ROOT.is_symlink()
+            or job.get('model_revision')!=REVISION or not job.get('identity')):
+        raise ValueError('Expected dedicated guarded real-request timing job')
+    record=read_json(job['run_config_path']);verify(record,ROOT)
+    if record.get('identity')!=job['identity']:raise ValueError('Frozen timing identity differs')
+    _,execution,_,_=validate_config(record['config']);check_lease(job['lease_path']);budget(64<<20,execution=execution)
+    manifest,rows,metas,ids=validate_sources(record);cap_prior=validate_cap_probe_prior(record)
+    policies=job.get('policies',['lru','lru_local1']);rounds=job.get('rounds',3)
+    formal_jobs=schedule(ids,policies,rounds=rounds,seed=17)
+    if stage==SMOKE_STAGE:
+        jobs=[{'request_id':ids[0],'round':0,'policy':policy} for policy in policies]
+    else:
+        check_worker_receipt(ROOT,SMOKE_STAGE,job['identity'])
+        smoke=read_json(ROOT/SMOKE_STAGE/'summary.json')
+        if (smoke.get('passed') is not True or smoke.get('scope_tag')!='short_smoke_not_benchmark'
+                or smoke.get('trial_count')!=len(policies)):
+            raise ValueError('Matching short real-model timing smoke has not passed')
+        jobs=formal_jobs
+    from .cache_transfer_probe import nvml_snapshot,enforce_device_limit
+    from .deepseek_13gb_assembly_v2 import MemoryPlan,configure_allocator_cap,load_fixed_deepseek_cpu,move_nonrouted_to_cuda
+    process_samples=ProcessSamples()
+    device_samples=DeviceSamples(nvml_snapshot)
+    guard=SampledMemoryGuard(device_samples,enforce_device_limit,job['lease_path'],
+        process_snapshot=process_samples,fault_path=ROOT/(stage+'_fatal.json')).start()
+    try:
+        import torch
+        from .history_capture_v2 import GateBank,runtime_precision
+        from .five_core_live import _records
+        from .local_cross_layer_index import SharedLocalIndex
+        from .deepseek_13gb_local_prefetch import verify_gatebank_against_native
+        if torch.__version__!='2.11.0+cu130' or torch.version.cuda!='13.0':raise ValueError('Pinned runtime differs')
+        if any(runtime_precision()!=metas[r]['identity']['binding']['precision'] for r in ids):
+            raise ValueError('Precision differs from saved reference')
+        plan=MemoryPlan(fixed_nonrouted_bytes=3_000_000_000,per_expert_bytes=EXPERT_BYTES,expert_slots=320,
+            pinned_staging_slots=2,external_context_reserve=2_000_000_000,kv_reserve=900_000_000,
+            workspace_reserve=800_000_000,prediction_reserve=300_000_000,allocator_slack=400_000_000,
+            total_gpu_limit=TOTAL_LIMIT_BYTES)
+        setup_start=time.perf_counter_ns();cap=configure_allocator_cap(torch,'cuda:0',plan,admitted=True,
+            expected_torch_git=cap_prior['torch_git_commit'])
+        torch.cuda.current_stream(device='cuda:0');torch.cuda.synchronize('cuda:0')
+        binding=verify_current_cuda_uuid(torch,guard.latest['uuid'])
+        if cap.physical_bytes!=cap_prior['device_total_bytes'] or binding['cuda_uuid']!=cap_prior['cuda_uuid']:
+            raise ValueError('GPU identity differs from allocator probe')
+        torch.manual_seed(17)
+        model,tokenizer,layout,proof=load_fixed_deepseek_cpu(job['model_path'],revision=REVISION,
+                                                              plan=plan,allocator_receipt=cap)
+        move=move_nonrouted_to_cuda(model,layout,'cuda:0',plan=plan,allocator_receipt=cap,observe=guard)
+        history=_records(manifest,'local_first',SOURCE);history_by_id={r['id']:r for r in history}
+        gatebank=GateBank.from_checkpoint(job['model_path'],device='cuda:0')
+        gate_audit=verify_gatebank_against_native(model,gatebank,observe=guard)
+        index=SharedLocalIndex(history,gatebank,lease_path=job['lease_path'])
+        setup={'identity':job['identity'],'setup_ns':time.perf_counter_ns()-setup_start,'model_proof':proof,
+            'cuda_nvml_device_binding':binding,'allocator_cap':vars(cap),'memory_plan':vars(plan),
+            'gatebank_audit':gate_audit,'runtime_precision':runtime_precision(),'policies':policies,
+            'schedule':jobs,'rounds':rounds,'seed':17,'history_requests':len(history),
+            'memory_after_setup':{'cpu':rss(),'gpu_allocated_bytes':int(torch.cuda.memory_allocated()),
+                'gpu_reserved_bytes':int(torch.cuda.memory_reserved()),
+                'raw_history_bytes':sum(int(r[k].numel()*r[k].element_size()) for r in history for k in ('a','ffn')),
+                'shared_index_bytes':array_bytes(index.keys),
+                'cache_payload_bytes':plan.cache_payload_bytes,
+                'pinned_staging_payload_bytes':plan.pinned_staging_payload_bytes},
+            'memory_scope':'13e9 target; NVML device-wide finite-rate sampling is not a hard process limit'}
+        atomic_json(ROOT/stage/'setup.json',setup)
+        # Warm each policy on a fresh cache; warmup is not a measured request.
+        warm_start=time.perf_counter_ns()
+        if stage==STAGE:
+            for policy in policies:
+                _measure_one({'request_id':ids[0],'round':-1,'policy':policy},model,tokenizer,layout,plan,cap,move,
+                    index,history_by_id,rows,metas,guard,identity=job['identity'],execution=execution,warmup=True)
+        warm_ns=time.perf_counter_ns()-warm_start
+        completed=[];trial_results=[];stage_start=time.perf_counter_ns()
+        for trial in jobs:
+            guard();check_lease(job['lease_path']);budget(4<<20,execution=execution)
+            folder=ROOT/stage/'trials'/trial_key(trial)
+            prior=checked_trial(folder,job['identity'],trial)
+            if prior is None:
+                result=_measure_one(trial,model,tokenizer,layout,plan,cap,move,index,history_by_id,
+                    rows,metas,guard,identity=job['identity'],execution=execution,warmup=(stage==SMOKE_STAGE))
+                check_lease(job['lease_path']);budget(2<<20,execution=execution)
+                atomic_json(folder/'trial.json',result)
+                atomic_json(folder/'complete.json',{'passed':True,'identity':job['identity'],'job':trial,
+                    'sha256':sha_file(folder/'trial.json'),'completed_at':now()})
+                prior=result
+            trial_results.append(prior)
+            completed.append({'job':trial,'receipt':str((folder/'complete.json').relative_to(ROOT)),
+                              'receipt_sha256':sha_file(folder/'complete.json')})
+        sampled=guard.stop();summary=ROOT/stage/'summary.json'
+        process_path=ROOT/stage/'nvml_process_samples.json'
+        atomic_json(process_path,{'scope':'NVML compute process and device lists; PID namespace mapping not assumed',
+                                  'process_samples':process_samples.samples,'device_samples':device_samples.samples})
+        table=ROOT/stage/'timing_trials.csv';table_rows=trial_table_rows(trial_results)
+        if not table_rows:raise RuntimeError('No complete timing trials')
+        atomic_csv(table,list(table_rows[0]),table_rows)
+        atomic_json(summary,{'passed':True,'identity':job['identity'],'trial_count':len(completed),
+            'trials':completed,'warmup_ns':warm_ns,'stage_run_ns':time.perf_counter_ns()-stage_start,
+            'scope_tag':'short_smoke_not_benchmark' if stage==SMOKE_STAGE else 'formal_full_requests',
+            'sampled_memory':sampled,'scope':'same model; cold expert cache before each prefill; prefill-warmed cache for decode',
+            'latency_scope':'tokenization through decoded text after cache/forward work; cache allocation included',
+            'segmented_status':'reserved interface only; no segmented policy was measured'})
+        check_lease(job['lease_path']);budget(16<<20,execution=execution)
+        outputs={str(summary.relative_to(ROOT)):sha_file(summary),str((ROOT/stage/'setup.json').relative_to(ROOT)):sha_file(ROOT/stage/'setup.json')}
+        outputs[str(process_path.relative_to(ROOT))]=sha_file(process_path);outputs[str(table.relative_to(ROOT))]=sha_file(table)
+        for item in completed:
+            outputs[item['receipt']]=item['receipt_sha256']
+            data=(ROOT/item['receipt']).parent/'trial.json'
+            outputs[str(data.relative_to(ROOT))]=sha_file(data)
+        atomic_json(ROOT/'receipts'/(stage+'.json'),{'passed':True,'stage':stage,'identity':job['identity'],
+                    'completed_at':now(),'outputs':outputs})
+    finally:
+        guard.stop_event.set()
+        if guard.thread is not None:guard.thread.join(timeout=10)
+        if guard.watchdog is not None:guard.watchdog.join(timeout=10)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--job',required=True)
+    run(read_json(p.parse_args().job))
+
+
+if __name__=='__main__':main()

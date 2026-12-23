@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "capacity": 320,
+  "history_window_tokens": 16,
+  "minimum_completed_tokens": 16,
+  "oldest_probation_limit": 16,
+  "training_documents": 45,
+  "prior_pseudodocuments": 5,
+  "base_demand_probability": 0.09375,
+  "prior_strength": 16,
+  "horizon_cycles": 2,
+  "change_margin_layers": 13,
+  "layer_count": 26,
+  "prefetch": "frozen_localfirst_25_layers_first1",
+  "pin_rule": "E0 predicted admissions only; after native Gate full Top6"
+}

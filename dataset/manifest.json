@@ -1,0 +1,87 @@
+{
+  "repo": "yuntian-deng/WildChat-4.8M",
+  "revision": "264a684493dd7740541fa23a5310580a86b6f609",
+  "selection": "wc-only-v1:17; d1 plus 40 SHA256-ranked per class in d3 order; independent reserve",
+  "sets": {
+    "calibration": {
+      "categories": {
+        "chat": 6,
+        "code": 6,
+        "knowledge": 7,
+        "math": 7,
+        "planning": 6,
+        "summary": 6,
+        "translation": 6,
+        "writing": 6
+      },
+      "count": 50,
+      "order": "4528503afa8c401f82c3fbcc4b6ec8b8db43a106d42a3fa1dd4eaa3878fdd8cf",
+      "sha256": "448c64f5d7ed8d10d3be75f11f7ee00e113879da89740d2d5c5ef7cda8806848"
+    },
+    "d1": {
+      "categories": {
+        "chat": 10,
+        "code": 10,
+        "knowledge": 10,
+        "math": 10,
+        "planning": 10,
+        "summary": 10,
+        "translation": 10,
+        "writing": 10
+      },
+      "count": 80,
+      "order": "54b2a0732b86862899c71e4d834f934527955b1228ceb8029ae4c5402dc6d6ae",
+      "sha256": "e664d135fc67b1e224b52130e5fac974c7153e77c88af32fb69681948ac098e1"
+    },
+    "d2": {
+      "categories": {
+        "chat": 50,
+        "code": 50,
+        "knowledge": 50,
+        "math": 50,
+        "planning": 50,
+        "summary": 50,
+        "translation": 50,
+        "writing": 50
+      },
+      "count": 400,
+      "order": "b08cfae2d1594ac4def49d1c2159ee2fd77fdf132bf4c39ff7665f3d9070c699",
+      "sha256": "7ddc88f306c43d1706eda905b90f249c98485823697df5de214e62bc2b0a032c"
+    },
+    "d3": {
+      "categories": {
+        "chat": 200,
+        "code": 200,
+        "knowledge": 200,
+        "math": 200,
+        "planning": 200,
+        "summary": 200,
+        "translation": 200,
+        "writing": 200
+      },
+      "count": 1600,
+      "order": "4f8d32b7c1e35fbb551cbeea6ab6e49674bd3eb056ad1c07a02715e70e431ef7",
+      "sha256": "59b08f9e7bd69230a66d1c13d3a7b517fe0d03ae2ffafbc0d1be3982efc88d1d"
+    },
+    "history": {
+      "categories": {
+        "chat": 8,
+        "code": 8,
+        "knowledge": 8,
+        "math": 8,
+        "planning": 8,
+        "summary": 8,
+        "translation": 8,
+        "writing": 8
+      },
+      "count": 64,
+      "order": "7a3ceb8ff61d38340b960369fd0966899200ca71c8e9a351d11a891b5ddf6eaf",
+      "sha256": "8003d61e677d58cd676412fd5a1f64056fff3e1a74c2cf81b5c40db730ffe068"
+    }
+  },
+  "source_files": {
+    "main": "59b08f9e7bd69230a66d1c13d3a7b517fe0d03ae2ffafbc0d1be3982efc88d1d",
+    "repeat80": "e664d135fc67b1e224b52130e5fac974c7153e77c88af32fb69681948ac098e1",
+    "reserves": "dec41202112eb281bb08f15f5afd9ba6cccddd65b292806e11cff6bf8a14e276"
+  }
+}

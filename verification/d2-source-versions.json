@@ -1,0 +1,204 @@
+{
+  "distinct_recorded_hashes": 52,
+  "missing_source_versions": 18,
+  "affected_source_paths": 17,
+  "files": [
+    {
+      "path": "moe_am/aligned_dali_source.py",
+      "expected_sha256": "bdff8160a0f65638e14aa8973f7e73435d3521854e9cffe3c8c27e914a5f092a",
+      "current_sha256": "7910822688fb89dec703bcc94887525ecc1d1d94673810ce16e559aac4002a1c",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_fate.py",
+      "expected_sha256": "ad72b36a8ae1343ec4440d2f395d3c5618cc3ec37b571fd119566bf6235bf93b",
+      "current_sha256": "f6ad0a2f53f1c3f331b49a505943fa48b8553d6640f07600f2bf0f8b005fe915",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/fate/config.json",
+        "results/wc_only_v1/d2/qwen/fate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_fate_engine.py",
+      "expected_sha256": "bcdc1c9e54022ff72d4aa64bb629899e4736e937b693ba7603247069b94dc02e",
+      "current_sha256": "1d1a3bf3851c5c03df1a46fb18061124aaa2d33651a2afc3e4314891d03747b3",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/fate/config.json",
+        "results/wc_only_v1/d2/qwen/fate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_fate_vendor.py",
+      "expected_sha256": "f433af0373eedbee90da9dbb81b5bbff34d5bb90b19c172ea02fb539b2655ba0",
+      "current_sha256": "9748ffa49d0c2de1533f0255015b7259c57829977ac5623cc6597eb9a7cbd7e5",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/fate/config.json",
+        "results/wc_only_v1/d2/qwen/fate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_finemoe_runtime.py",
+      "expected_sha256": "ede1312d4592210fdb9db8ebae0eec8c620ceb745ef0a964a84bef2790522fc3",
+      "current_sha256": "746ad3f33602309d35935a025ad904fc30e37ece642b89c4176d97d02f3cc663",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/finemoe/config.json",
+        "results/wc_only_v1/d2/qwen/finemoe/config.json",
+        "results/wc_only_v1/assets/deepseek/maps/config.json",
+        "results/wc_only_v1/assets/qwen/maps/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_mixtral.py",
+      "expected_sha256": "1f8a6c193b770f296a06b3a9c334e0d14b3e44fdcc6c80d6f13528cd65082c4d",
+      "current_sha256": "3d7b56639c5adae3fd521d3287565fb610c14c4f7491667c9cfee76342ce3c57",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/mixtral/config.json",
+        "results/wc_only_v1/d2/qwen/mixtral/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_mixtral_hqq.py",
+      "expected_sha256": "1f8a5d1cdf21b70a1f3d0010de499efed951a6d2817b753a1dbb4822dbb86bc0",
+      "current_sha256": "0f19fa4e0f9145bb1218d7ed724383838f48beb70e550f25963d29259082b49c",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/mixtral/config.json",
+        "results/wc_only_v1/d2/qwen/mixtral/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_mixtral_kernel.py",
+      "expected_sha256": "7d12ca5db67667c7c73a61f49eedf0917a0c5c1e1283caffe1d4bb05a13732e0",
+      "current_sha256": "cbe26a4515d3da6fa3a82f80d9a7aee84bea9bb9c127a75c9c3a2e329ea7f4d4",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/mixtral/config.json",
+        "results/wc_only_v1/d2/qwen/mixtral/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_mixtral_runtime.py",
+      "expected_sha256": "22c3a6f0e302000214dd41bacac2ec5570f2fcbe75e56e52f2997973a7ac836d",
+      "current_sha256": "7558f28800ac4d7ae27923bc0e760db32e93ed446cc04e3d111e96cc057a5eb1",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/mixtral/config.json",
+        "results/wc_only_v1/d2/qwen/mixtral/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_promoe.py",
+      "expected_sha256": "d9bc4e061bda97a8bdc96a1aafcea5684edf00ca30893a2e0965c88a706539f4",
+      "current_sha256": "cbce44473b69e578032ac316df506aca2da97f5ebe52beecf69af581e8f03a43",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/deepseek/promoe/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json",
+        "results/wc_only_v1/d2/qwen/promoe/config.json",
+        "results/wc_only_v1/assets/deepseek/calibrate/config.json",
+        "results/wc_only_v1/assets/qwen/calibrate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_promoe_runtime.py",
+      "expected_sha256": "15920439f1f57978dc9fed78057c0873d67cf41ad2c93afd890c387f867fdc7e",
+      "current_sha256": "3a6d5953e07976de632fdf949a649c898cbcd5648ad108c6831939c525c7f061",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/deepseek/promoe/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json",
+        "results/wc_only_v1/d2/qwen/promoe/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_promoe_runtime.py",
+      "expected_sha256": "60806a0844e0287749b2c25b189f928deb1a53ddd3d353621dca5d391d078830",
+      "current_sha256": "3a6d5953e07976de632fdf949a649c898cbcd5648ad108c6831939c525c7f061",
+      "configurations": [
+        "results/wc_only_v1/assets/deepseek/calibrate/config.json",
+        "results/wc_only_v1/assets/qwen/calibrate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/aligned_promoe_runtime_cache.py",
+      "expected_sha256": "fad642f142f0fceffa1d8cd2182c903276c8fdc1307b56952ed16c11343e3bd7",
+      "current_sha256": "fe0fc77ece6677d9352880b56bd4b8c4c2f06383bcc51bfab852ab0a1ebc7513",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/deepseek/promoe/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json",
+        "results/wc_only_v1/d2/qwen/promoe/config.json",
+        "results/wc_only_v1/assets/deepseek/calibrate/config.json",
+        "results/wc_only_v1/assets/qwen/calibrate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/wc_dali.py",
+      "expected_sha256": "8698ba77520c448d2665ce57aadffe21ee7f36c94086f7fc82cd40538d1abe03",
+      "current_sha256": "6f1da25d5880191f9ebffd75012c9ad5ff8535c7cc6fc43d653d3f7f359f9de3",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/wc_finemoe.py",
+      "expected_sha256": "b3ba14bec2b04df9ddf0aeaee1790c9b618ae0200f5eb86ac7573f888cfb4533",
+      "current_sha256": "5330cdaee0313b1049aefad7552656fba9e117652853f31e4280d6d151aa5610",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/finemoe/config.json",
+        "results/wc_only_v1/d2/qwen/finemoe/config.json",
+        "results/wc_only_v1/assets/deepseek/maps/config.json",
+        "results/wc_only_v1/assets/qwen/maps/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/wc_promoe.py",
+      "expected_sha256": "031e023535578832f9e77856c0bf1a2f4b1cd2533fa95122b388d1d45c2b1a03",
+      "current_sha256": "cbf8cdba5c20095e311e345e71dfa5151c8513a69323fc3ab476e92b3236d3e4",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/deepseek/promoe/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json",
+        "results/wc_only_v1/d2/qwen/promoe/config.json",
+        "results/wc_only_v1/assets/deepseek/calibrate/config.json",
+        "results/wc_only_v1/assets/qwen/calibrate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/wc_promoe_capture.py",
+      "expected_sha256": "e57d3c08e18d48ddae9396bf22f8fb9b097a90e2f7fda949e32635e43a0a366e",
+      "current_sha256": "019b161770f3a3834f1598a897796d1ad5bd9a4cc7c3ae44465cdc803e5fec8f",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/deepseek/promoe/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json",
+        "results/wc_only_v1/d2/qwen/promoe/config.json",
+        "results/wc_only_v1/assets/deepseek/calibrate/config.json",
+        "results/wc_only_v1/assets/qwen/calibrate/config.json"
+      ]
+    },
+    {
+      "path": "moe_am/wc_run.py",
+      "expected_sha256": "7c910b1a7c5bfe0950a70a7c331f07e105dfcf7452690a0fafe360d6f65dcffa",
+      "current_sha256": "0e2cfaa10d31091609d02604149349d89676e51d613e00f9d43a50742864105b",
+      "configurations": [
+        "results/wc_only_v1/d2/deepseek/dali/config.json",
+        "results/wc_only_v1/d2/deepseek/fate/config.json",
+        "results/wc_only_v1/d2/deepseek/finemoe/config.json",
+        "results/wc_only_v1/d2/deepseek/mixtral/config.json",
+        "results/wc_only_v1/d2/deepseek/promoe/config.json",
+        "results/wc_only_v1/d2/qwen/dali/config.json",
+        "results/wc_only_v1/d2/qwen/fate/config.json",
+        "results/wc_only_v1/d2/qwen/finemoe/config.json",
+        "results/wc_only_v1/d2/qwen/mixtral/config.json",
+        "results/wc_only_v1/d2/qwen/promoe/config.json",
+        "results/wc_only_v1/assets/deepseek/calibrate/config.json",
+        "results/wc_only_v1/assets/deepseek/maps/config.json",
+        "results/wc_only_v1/assets/qwen/calibrate/config.json",
+        "results/wc_only_v1/assets/qwen/maps/config.json"
+      ]
+    }
+  ],
+  "note": "current_sha256 refers to the unmodified experiment-time snapshot, before publication edits."
+}

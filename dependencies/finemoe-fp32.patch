@@ -1,0 +1,5 @@
+--- a/finemoe/csrc/cache.cpp
++++ b/finemoe/csrc/cache.cpp
+@@ -308 +308 @@
+-            cuda_.check(cuda_.copy(workspace_.weight, weight, 2, 3, stream));
++            cuda_.check(cuda_.copy(workspace_.weight, weight, sizeof(float), 3, stream));
