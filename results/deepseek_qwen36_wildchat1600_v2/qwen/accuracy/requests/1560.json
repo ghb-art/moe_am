@@ -1,0 +1,35 @@
+{
+  "attempt": "c8c517996103481286da81613cb24d80",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "chat",
+  "decode_steps": 64,
+  "index": 1560,
+  "native_sha256": "0a792d7570a131fc325844d8b9a30c7d41095721a13596a7a9cc42e6c394f540",
+  "scores": {
+    "dali": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 21.136173767752712,
+      "recall": 84.94152046783626
+    },
+    "fate": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 24.018379281537175,
+      "recall": 85.64640768588137
+    },
+    "finemoe": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.4594820384294068,
+      "recall": 43.25918964076859
+    },
+    "infinity": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.0,
+      "recall": 28.01796157059315
+    }
+  },
+  "stop_reason": "length"
+}

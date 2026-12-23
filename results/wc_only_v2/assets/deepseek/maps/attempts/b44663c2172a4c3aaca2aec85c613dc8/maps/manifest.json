@@ -1,0 +1,81 @@
+{
+  "allocator_limit_bytes": 11000000000,
+  "attention": "DeepSeek-V2 MLA SDPA, Transformers 5.17.0 YaRN mscale_all_dim",
+  "author_commit": "80717e96e6f52aaad6032b8844d6973a2daccca6",
+  "author_source_sha256": "89fdc7edb0393d2d6ac66d78ba23d785b921b39a00a23f6f8032697b24ed6b14",
+  "budget_bytes": 13000000000,
+  "build_cache": {
+    "allocator_reserved": 2747269120,
+    "cache_weight_bytes": 5242355712,
+    "cuda_free": 44553273344,
+    "cuda_total": 47665709056,
+    "effective_free": 9247474176,
+    "expert_slots": 303,
+    "nvml_used": 3752525824
+  },
+  "dataset_manifest_sha256": "20cc98c5fc5610f4ba6182fca5662772ed6b608007927324350fc03331418d8d",
+  "device_memory_ratio": 0.8,
+  "dropped_updates": 0,
+  "experts": 64,
+  "family": "deepseek",
+  "format_version": 3,
+  "hidden_size": 2048,
+  "history_dataset": "wildchat",
+  "history_file_sha256": "8003d61e677d58cd676412fd5a1f64056fff3e1a74c2cf81b5c40db730ffe068",
+  "history_ids_sha256": "7a3ceb8ff61d38340b960369fd0966899200ca71c8e9a351d11a891b5ddf6eaf",
+  "history_input_sha256": "64445e0bb94484ca8dedb0a39adcca6c12e6a06a73cffd469b99d85e67ee1ee1",
+  "history_max_tokens": 16,
+  "history_new_tokens": 16,
+  "history_requests": 64,
+  "history_sha256": "81a10935bba3a810c62f29e9c4cbcb76eb9814b1aba829e3eaa0f62444d27018",
+  "kernel_assets": {
+    "cache_source_sha256": "21a3549c93b3b7744d126286e2d763dcdf957b5f36035a0b61af58ec9d53a28c",
+    "einops": "0.8.2",
+    "generation_sha256": "bb558d8676be95457126c82a32600dad206c13e4fb96b4f5d114f1f2483d7f62",
+    "image": "sha256:fcccc358405a9f491d42fdfd9f86f02cacf83e12f535b4f16dab9cd2fbeb72cb",
+    "modeling_sha256": "22c48449baa685cb0d5285232660f2d53517894d795e67294c03c3e9b1332bcf",
+    "mscale_all_dim": 0.707,
+    "native_sha256": "057248a8da33ddb35281367d5513ac13f1671579d483085b9fb3d69c16acc6ee",
+    "packages_sha256": "0bdb7c74bec211a6f69241342370967f26265753c2a7d8e64f95a9f2b9f3d666",
+    "routing_coefficient": "float32",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.17.0",
+    "triton": "3.6.0",
+    "uv_lock_sha256": "4ac97570d86ade6395d0247c2b611e1ff2133b01fdb01f7339d84fd2a2113b55",
+    "wheels": {
+      "accelerate": {
+        "sha256": "97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec",
+        "version": "1.15.0"
+      },
+      "fla-core": {
+        "sha256": "5e830c85bad3d0d34677f98ac7074d08687a3756f0f0499d95ceb96eb6920761",
+        "version": "0.5.2"
+      },
+      "flash-linear-attention": {
+        "sha256": "dcf405d81f5426393b59037097aa700d0f4a841465d5028d5aa543f4502f2400",
+        "version": "0.5.2"
+      },
+      "tokenizers": {
+        "sha256": "41c2f84d172449b4dadb9cdc508e3e364076613c35b16e76ecfe47a60d1e3305",
+        "version": "0.23.2"
+      },
+      "transformers": {
+        "sha256": "78ec1ce21579b38dfb83950a0658cd119f87212a2fcfdff478096ce9d6c03801",
+        "version": "5.17.0"
+      }
+    },
+    "yarn_factor": 40
+  },
+  "layers": 26,
+  "map_capacity": 1000,
+  "map_observations": 1984,
+  "map_sha256": "ab2a8255a0c1fbb7f3ae537ff13ce36cc502afada02fc103253c9250d28bba59",
+  "map_size": 1000,
+  "model_index_sha256": "d2cdb2f325f6682cf3ad1ad2526a9f979d857390b579380c0331d975136e0acf",
+  "native_sha256": "057248a8da33ddb35281367d5513ac13f1671579d483085b9fb3d69c16acc6ee",
+  "original_map_archive_sha256": "8fce19172b0124579e16c18f0aae6ae50f9bd5e52eaaf186321ebd35b3ec5623",
+  "prefetch_distance": 6,
+  "reserve_bytes": 2147483648,
+  "top_k": 6,
+  "trace_capacity": 64
+}

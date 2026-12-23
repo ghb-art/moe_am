@@ -1,0 +1,15 @@
+{
+  "attempt": "c8c517996103481286da81613cb24d80",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "planning",
+  "decode_steps": 1,
+  "index": 1205,
+  "native_sha256": "188fae13049db4aac1cc31c70c511bdb256704ff21f4e26c4d2299c40f37b622",
+  "scores": {
+    "dali": null,
+    "fate": null,
+    "finemoe": null,
+    "infinity": null
+  },
+  "stop_reason": "eos"
+}

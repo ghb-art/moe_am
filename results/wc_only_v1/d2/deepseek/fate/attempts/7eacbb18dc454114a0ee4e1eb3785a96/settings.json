@@ -1,0 +1,69 @@
+{
+  "allocator_bytes": 11000000000,
+  "author_commit": "f7c0eebc9648b0335c2f18a85acf88a438096480",
+  "author_files": {
+    "expert_ARC_cache.py": "93e00929b2ca6cd6cbfb7dd9baa19b9200950f6a76bf03d711e2e05e0ec29de9",
+    "models/DeepSeekMoE/modeling_deepseek.py": "b261ba9da4c519940098cdcb2c02e057896dc7a2d32c33a3e7450803d3ab3778",
+    "models/Qwen/modeling_qwen_moe.py": "6b00292812d24f189fcfc4fce9fd808c90924100a3015c7b2800aa44ee8adf55",
+    "quantizer.py": "a753197f1383e6d5ea27ba3a1daf7d16c027b22565d581ac7a31165c83bce77c",
+    "utils/bit_pack.py": "30eb5dca8daec54f340741e520a7d7c5b9bd8d0dbd1d0e476d9323ada6eff0d7",
+    "utils/prefetch_k.py": "95bbfe96bf45fb03f0073a536d47dac6ec06e8c977c807161d89812e937540df"
+  },
+  "calibration": {
+    "layer_samples_ms": [
+      1.1995525564998388,
+      1.1928638559766114,
+      1.1838478967547417,
+      1.1834127362817526,
+      1.1900349636562169
+    ],
+    "prefetch_k": 1,
+    "raw_prefetch_k": 1,
+    "transfer_samples_ms": [
+      0.6644483655691147,
+      0.6736684590578079,
+      0.6972439587116241,
+      0.669579952955246,
+      0.6575901061296463
+    ]
+  },
+  "expert_int4_bytes": 5406720,
+  "family": "deepseek",
+  "first_bf16": false,
+  "first_moe_layer": 1,
+  "fixed_reserved_bytes": 2650800128,
+  "int2_rate": 0.5,
+  "layer_slots": [
+    64,
+    64,
+    64,
+    64,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29
+  ],
+  "max_new_tokens": 65,
+  "native_gate": true,
+  "prediction_device": "cuda:0",
+  "reserve_bytes": 3500000000,
+  "setup_ms": 529569.238679
+}

@@ -1,0 +1,35 @@
+{
+  "attempt": "bdd6997a2ceb4c728b7daed6533d3556",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "writing",
+  "decode_steps": 64,
+  "index": 777,
+  "native_sha256": "1f88026a96bd5066fb3ac59d24f79f26661b77a66432dd5096aa2d72bde29761",
+  "scores": {
+    "dali": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 13.659147869674184,
+      "recall": 81.07769423558896
+    },
+    "fate": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 13.366750208855471,
+      "recall": 81.28654970760235
+    },
+    "finemoe": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 4.928989139515455,
+      "recall": 48.95572263993317
+    },
+    "infinity": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.0,
+      "recall": 23.731203007518793
+    }
+  },
+  "stop_reason": "length"
+}

@@ -1,0 +1,18 @@
+{
+  "arm": "wc-d2-qwen-finemoe",
+  "attempt": "a232419985ee496aaccdbfb6a9c2eb4d",
+  "binding": "601d5a2645042d5e483c2ae80d6674248fe2fd494775d374979e7710d95d2e5a",
+  "files": {
+    "attempts/a232419985ee496aaccdbfb6a9c2eb4d/memory.json": "dfbe87fb7da2551041e3a73339a6be741d2229822f6487f59fdd70d213a8891d",
+    "attempts/a232419985ee496aaccdbfb6a9c2eb4d/metrics.json": "90d980ade3409167bec6f636c40ffc96f9a03033f60e8a8f231f49eadb6ea111",
+    "attempts/a232419985ee496aaccdbfb6a9c2eb4d/settings.json": "4621642e5a7af306e10851d10b22657221b7a1eae2d4d6bf999a74ca661b1319",
+    "config.json": "34f480ba73e9cd8627687124449c7cbcaafa25a4169ba6ce4b4dd3de41c5a736"
+  },
+  "passed": true,
+  "peak_sample_bytes": 21972582400,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 400,
+  "round": 0,
+  "stage": "wc-d2-qwen-finemoe"
+}

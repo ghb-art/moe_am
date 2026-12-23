@@ -1,0 +1,18 @@
+{
+  "arm": "wc-d2-deepseek-dali",
+  "attempt": "b1ea0b60eafa4e21b09e8448599edf50",
+  "binding": "88ced8a6d2e6facd06a36f8d3f6940289a91226b07fc01ba21538537e92dabdc",
+  "files": {
+    "attempts/b1ea0b60eafa4e21b09e8448599edf50/memory.json": "0081da9387fb26630d1d6800f9a1936020a4b6c04e30bb1d9aefde34301f4606",
+    "attempts/b1ea0b60eafa4e21b09e8448599edf50/metrics.json": "91752bdd80459d3c16b43521d98b3ab978662eb1a4bad4a7db39f99d24c3e7a1",
+    "attempts/b1ea0b60eafa4e21b09e8448599edf50/settings.json": "0f425e0b26b3fac44e64c2479c5277fe6b3d42bb036d2e73ece8347144dba365",
+    "config.json": "7c38b99137bd2649149e314e507488ae349f9c932b37a9df17d370d18eb5f018"
+  },
+  "passed": true,
+  "peak_sample_bytes": 6006964224,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 400,
+  "round": 0,
+  "stage": "wc-d2-deepseek-dali"
+}

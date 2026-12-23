@@ -1,0 +1,12 @@
+{
+  "calibration_requests": 50,
+  "calibration_sha256": "15987f70d2446000f20944685a3339c7e0e172075b5192c6a798a7938fea9943",
+  "dali_sha256": "82a6304e771578fac1909fbbde1b4db9c429c69aeba3ac71d94c6e5b0575c9fb",
+  "dali_tokens": 2916,
+  "dataset": "wildchat",
+  "decode_steps": 2965,
+  "family": "qwen",
+  "predictor_heads": 40,
+  "predictors_sha256": "d4c8030a56e55aec3884456d4d30a3ad6dcca7007a96d0b1d0cb271e1a3045eb",
+  "validation_recall": 0.46099062133645957
+}

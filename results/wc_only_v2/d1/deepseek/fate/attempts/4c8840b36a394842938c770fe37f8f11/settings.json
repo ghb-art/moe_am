@@ -1,0 +1,87 @@
+{
+  "allocator_bytes": 11000000000,
+  "author_commit": "f7c0eebc9648b0335c2f18a85acf88a438096480",
+  "author_files": {
+    "expert_ARC_cache.py": "93e00929b2ca6cd6cbfb7dd9baa19b9200950f6a76bf03d711e2e05e0ec29de9",
+    "main.py": "55cfd780062e455551eb80a3c7c51883ff1245caa19860c0a8a33ab5f657e0f6",
+    "models/DeepSeekMoE/modeling_deepseek.py": "b261ba9da4c519940098cdcb2c02e057896dc7a2d32c33a3e7450803d3ab3778",
+    "models/DeepSeekMoE/modeling_deepseek_time.py": "272765d99040605b94ca7a405664d8a9fb4a5f1fd6b4f0e0e7cd1e48a03ee547",
+    "models/Qwen/modeling_qwen_moe.py": "6b00292812d24f189fcfc4fce9fd808c90924100a3015c7b2800aa44ee8adf55",
+    "models/Qwen/modeling_qwen_moe_time.py": "f9f2d31f8f58f206f18b190618ad0bd451274e957b7802759b6a921fc7d9550e",
+    "quantizer.py": "a753197f1383e6d5ea27ba3a1daf7d16c027b22565d581ac7a31165c83bce77c",
+    "utils/bit_pack.py": "30eb5dca8daec54f340741e520a7d7c5b9bd8d0dbd1d0e476d9323ada6eff0d7",
+    "utils/memory_cost.py": "aa3f3d8fb7149a292185387462d9370d27df986e71af0e58db4b6c2925b06641",
+    "utils/prefetch_k.py": "95bbfe96bf45fb03f0073a536d47dac6ec06e8c977c807161d89812e937540df"
+  },
+  "available_int4_slots": 896,
+  "calibration": {
+    "layer_samples_ms": [
+      1.214737945701927,
+      1.213587645906955,
+      1.2351235491223633,
+      1.214461401104927,
+      1.2107424554415047
+    ],
+    "prefetch_k": 1,
+    "raw_prefetch_k": 1,
+    "transfer_samples_ms": [
+      0.6646215915679932,
+      0.6629712879657745,
+      0.6833560764789581,
+      0.6524473428726196,
+      0.6557460874319077
+    ]
+  },
+  "expert_int4_bytes": 5406720,
+  "family": "deepseek",
+  "first_bf16": false,
+  "first_moe_layer": 1,
+  "fixed_reserved_bytes": 2650800128,
+  "int2_rate": 0.5,
+  "layer_slots": [
+    64,
+    64,
+    64,
+    64,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29
+  ],
+  "max_new_tokens": 65,
+  "native_gate": true,
+  "prediction_device": "cuda:0",
+  "reserve_bytes": 3500000000,
+  "setup_ms": 371760.731497,
+  "slot_policy": "memory_cost_deepseek/offload",
+  "warmup": {
+    "counters": {
+      "candidate_ids": 6863,
+      "copies_int2": 4758,
+      "copies_int4": 33153,
+      "forecast_calls": 4290
+    },
+    "excluded_from_metrics": true,
+    "input_tokens": 13,
+    "preserves_arc": true,
+    "requests": 3
+  }
+}

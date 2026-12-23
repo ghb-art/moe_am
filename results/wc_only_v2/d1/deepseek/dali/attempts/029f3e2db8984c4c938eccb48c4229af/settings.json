@@ -1,0 +1,280 @@
+{
+  "actual_requests": 80,
+  "backbone": "Q4_K_M matrix policy, INT4 Marlin via KTransformers",
+  "binding_sha256": "769cf3bdc1397f3e75af0700a67ff6b6f1ebf3c32bcf5e38219b3e474d9f423b",
+  "cache_seed": 1234,
+  "calibration": "WildChat adjacent norm deltas",
+  "calibration_requests": 50,
+  "calibration_sha256": "15987f70d2446000f20944685a3339c7e0e172075b5192c6a798a7938fea9943",
+  "calibration_tokens": 3200,
+  "commit": "67a0c9163339e7c994c455c9907b29a4bd3b0714",
+  "cpu_threads": 4,
+  "cpu_workers": 3,
+  "dali_sha256": "ff7d694e6b0a9b47a6593f7bdfa0967a913f70618b5765dbb96bc84072cf8843",
+  "group_size": 64,
+  "history": true,
+  "host_copy": "single DMA fused gate_up/down",
+  "prefetch": 4,
+  "profile": {
+    "backbone": {
+      "q4_K": 177,
+      "q6_K": 13,
+      "q8_0": 1,
+      "unquantized": 108
+    },
+    "cache_plan": {
+      "available": 8479223296,
+      "reserved": 910163968,
+      "slots": 32,
+      "target": 32,
+      "whole_card_used": 1969946624
+    },
+    "calibration": {
+      "avg_corrected_cosine_sim": 0.9752617955207825,
+      "avg_raw_cosine_sim": 0.9390382027626037,
+      "batch_size": 16,
+      "cosine_sim_gain_pct": 3.622359275817877,
+      "num_res_vecs": 25,
+      "requests": 50,
+      "residual_sha256": "ff7d694e6b0a9b47a6593f7bdfa0967a913f70618b5765dbb96bc84072cf8843",
+      "seq_len": 64,
+      "total_tokens": 3200
+    },
+    "cpu_batch_experts": 16,
+    "expert_bytes": 4595712,
+    "expert_num": 64,
+    "ggml_types": [
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q5_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ],
+      [
+        "q4_K",
+        "q4_K",
+        "q8_0"
+      ]
+    ],
+    "grid_cpu_ms": [
+      0.24947425117716193,
+      0.30331010930240154,
+      0.44169824104756117,
+      0.6869860226288438,
+      1.0025696246884763,
+      1.3191653415560722,
+      1.914414344355464,
+      2.5277475360780954,
+      3.7291907356120646,
+      5.033993860706687,
+      7.353656401392072,
+      9.752781537827104,
+      14.385821588803083,
+      19.59201751742512,
+      29.325195646379143,
+      39.47678720578551
+    ],
+    "grid_gpu_ms": [
+      0.02112000063061714,
+      0.02099199965596199,
+      0.021376000717282295,
+      0.02099199965596199,
+      0.02099199965596199,
+      0.02112000063061714,
+      0.03161599859595299,
+      0.03392000123858452,
+      0.04121600091457367,
+      0.048767998814582825,
+      0.07846400141716003,
+      0.04761600121855736,
+      0.05503999814391136,
+      0.06335999816656113,
+      0.08371199667453766,
+      0.10521599650382996,
+      0.14707200229167938,
+      0.1918720006942749
+    ],
+    "grid_w_cpu": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "grid_w_gpu": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512,
+      768,
+      1024
+    ],
+    "hidden_size": 2048,
+    "model_tag": "deepseek-marlin4",
+    "moe_intermediate_size": 1408,
+    "num_bits": 4,
+    "topk": 6,
+    "trans_ms": 0.1851904034614563
+  },
+  "scheduler": "greedy_assign_dali_cpu",
+  "slots": 32,
+  "staging": 24,
+  "swaps": 8,
+  "top_k": 6,
+  "vendor_sha256": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "0919717ef111bcd49ef56b82951c679060bd2b62858b62107cb21cf214481402",
+    "greedy_cuda/greedy.cpp": "ec899701f61c34d1474a74afb1ebaf59217461f127efe30e8e084822f7a6ddbb",
+    "ktransformers/dali/expert_cpugpu.py": "7527bca779d6e025468e91716b1450bbbebd012fca737448bfbde826c2dac87b",
+    "ktransformers/dali/expert_pool.py": "166a5cc801681ec1356446e8d03366837a6af32d7322846933b92a01cf766cfd",
+    "ktransformers/dali/runtime.py": "c83d9508b21aabea4b4513b56887242ff9cf546db83435536b23afcaf7ac00e0",
+    "ktransformers/dali/util/cache_tool.py": "6397bdf783de1132472baf7d28a141aaf6b355208f6cb5ae9e3f6c0eea905549",
+    "ktransformers/dali/util/find_exe_plan.py": "8ec3b9c4fb76c69c92acd8a87d8cc8e3dd6cdb8908773f705b26eee60840756d",
+    "ktransformers/dali/util/prefetch_tool.py": "b6825b5809c510f54d3cddbc9fbb68189141b4dfccfd39505f69a6c14a9f9696",
+    "ktransformers/warm_up.py": "500b692c996853be92fadf74315a71dd57921b5c50e8abe454dbd7e8f07a7de0"
+  },
+  "weights": "Routed GGML Q4_K_M per-matrix CPU / INT4 Marlin GPU",
+  "window": 4
+}

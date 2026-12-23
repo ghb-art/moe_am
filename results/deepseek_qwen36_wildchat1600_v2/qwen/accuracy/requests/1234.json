@@ -1,0 +1,35 @@
+{
+  "attempt": "c8c517996103481286da81613cb24d80",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "planning",
+  "decode_steps": 64,
+  "index": 1234,
+  "native_sha256": "491f06f67d9cc5560950e9817c6ff8311b68790585dfe14f5f48c9dc4b78e288",
+  "scores": {
+    "dali": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 16.499582289055972,
+      "recall": 82.21073517126149
+    },
+    "fate": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 17.752715121136173,
+      "recall": 82.56056808688388
+    },
+    "finemoe": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 2.2138680033416875,
+      "recall": 44.987468671679196
+    },
+    "infinity": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.0,
+      "recall": 25.73621553884712
+    }
+  },
+  "stop_reason": "length"
+}

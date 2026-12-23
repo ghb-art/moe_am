@@ -1,0 +1,41 @@
+{
+  "accepted": [
+    "deepseek/mixtral",
+    "deepseek/maps",
+    "deepseek/calibrate",
+    "qwen/maps",
+    "qwen/calibrate",
+    "qwen/mixtral",
+    "deepseek/fate",
+    "qwen/fate",
+    "deepseek/finemoe",
+    "qwen/finemoe",
+    "deepseek/promoe",
+    "qwen/promoe",
+    "deepseek/dali",
+    "qwen/dali"
+  ],
+  "at": "2026-12-23T01:54:11.761560+00:00",
+  "failures": {},
+  "manifest": "20cc98c5fc5610f4ba6182fca5662772ed6b608007927324350fc03331418d8d",
+  "measured_requests": 4000,
+  "phase": "complete",
+  "plan": [
+    "deepseek/mixtral",
+    "deepseek/maps",
+    "deepseek/calibrate",
+    "qwen/maps",
+    "qwen/calibrate",
+    "qwen/mixtral",
+    "deepseek/fate",
+    "qwen/fate",
+    "deepseek/finemoe",
+    "qwen/finemoe",
+    "deepseek/promoe",
+    "qwen/promoe",
+    "deepseek/dali",
+    "qwen/dali"
+  ],
+  "stage": null,
+  "total_groups": 10
+}

@@ -1,0 +1,35 @@
+{
+  "attempt": "5a5eedee988c42b495365e617e107dcd",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "code",
+  "decode_steps": 64,
+  "index": 570,
+  "native_sha256": "da1a7d9a682c8a0d10f77563a503d5cc737eae12dc59f20fb75e9f09f092d930",
+  "scores": {
+    "dali": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 21.136173767752712,
+      "recall": 84.03822055137844
+    },
+    "fate": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 21.846282372598157,
+      "recall": 84.48203842940684
+    },
+    "finemoe": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.20885547201336674,
+      "recall": 37.202380952380956
+    },
+    "infinity": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.0,
+      "recall": 20.399958228905597
+    }
+  },
+  "stop_reason": "length"
+}

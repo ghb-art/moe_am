@@ -1,0 +1,19 @@
+{
+  "arm": "wc-assets-qwen-maps",
+  "attempt": "61db2549523a4a93bed6d169fb4f1d34",
+  "binding": "a4699420e00b8d69de1545ca877662f8693fd0ffba02ff5958e6a7a646b652c6",
+  "files": {
+    "attempts/61db2549523a4a93bed6d169fb4f1d34/maps/manifest.json": "a7eb633793d3b8d95a0e89f747c582a74bb95772e092df3dccd448653feb5f08",
+    "attempts/61db2549523a4a93bed6d169fb4f1d34/maps/routing_means.json": "e119716647e98df4cbbc244d5cd7130f8de460f03980cf09384ec5043cfde45d",
+    "attempts/61db2549523a4a93bed6d169fb4f1d34/memory.json": "22556703ed7e17553e47f70d6a58f072fc656f021a59f7401cb9be0d6df0e50c",
+    "attempts/61db2549523a4a93bed6d169fb4f1d34/settings.json": "a7eb633793d3b8d95a0e89f747c582a74bb95772e092df3dccd448653feb5f08",
+    "config.json": "fbc0660a33e0be1fd6424cf05d12aa1b0e5d2a592e718f407faa4b567e00f749"
+  },
+  "passed": true,
+  "peak_sample_bytes": 21838364672,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 64,
+  "round": 0,
+  "stage": "wc-assets-qwen-maps"
+}

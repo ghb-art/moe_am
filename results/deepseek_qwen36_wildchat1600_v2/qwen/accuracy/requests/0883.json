@@ -1,0 +1,35 @@
+{
+  "attempt": "ec56029b2d65491d9e8258dc26e302fc",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "summary",
+  "decode_steps": 44,
+  "index": 883,
+  "native_sha256": "ac78f59ecedd4331b806f85da972445339d891c69a24e6751a0a2992f0317f1b",
+  "scores": {
+    "dali": {
+      "coverage": 100.0,
+      "events": 1634,
+      "exact": 11.444308445532435,
+      "recall": 79.4828641370869
+    },
+    "fate": {
+      "coverage": 100.0,
+      "events": 1634,
+      "exact": 11.627906976744185,
+      "recall": 79.50581395348838
+    },
+    "finemoe": {
+      "coverage": 100.0,
+      "events": 1634,
+      "exact": 2.998776009791922,
+      "recall": 37.094553243574055
+    },
+    "infinity": {
+      "coverage": 100.0,
+      "events": 1634,
+      "exact": 0.0,
+      "recall": 16.12607099143207
+    }
+  },
+  "stop_reason": "eos"
+}

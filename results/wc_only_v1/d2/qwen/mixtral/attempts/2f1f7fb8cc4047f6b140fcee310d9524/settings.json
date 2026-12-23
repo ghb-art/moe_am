@@ -1,0 +1,61 @@
+{
+  "allocator_bytes": 22000000000,
+  "attention_bf16_controls": [
+    "in_proj_a",
+    "in_proj_b"
+  ],
+  "attention_int4_projections": {
+    "in_proj_qkv": 30,
+    "in_proj_z": 30,
+    "k_proj": 10,
+    "o_proj": 10,
+    "out_proj": 30,
+    "q_proj": 10,
+    "v_proj": 10
+  },
+  "attention_quantization": {
+    "bits": 4,
+    "group_size": 64,
+    "scale_group_size": 256
+  },
+  "author_commit": "ce545188b804238f0b23a59fc45e6a8f8b390c40",
+  "axis": 0,
+  "budget_bytes": 24000000000,
+  "cache_adapter_sha256": "437d1e9a19893754ecd42797708f2fc30f5a0a7df650c8380f7aa89e34c33bac",
+  "cache_hits": 8035541,
+  "cache_misses": 978446,
+  "cache_policy": "per-layer LRU, unordered hit-first, warm across requests",
+  "cache_sha256": "a0b9539b6f2d45eabf1399e0042cfb095d36732f0eab60df3971fe50def35a81",
+  "compute": "FP16 Triton, FP32 accumulator",
+  "cpu_slots": 5120,
+  "d2h_bytes": 1160245180584,
+  "exchange_pairs": 4,
+  "expert_bytes": 1185804,
+  "expert_quantization": {
+    "bits": 2,
+    "group_size": 16,
+    "scale_group_size": 128
+  },
+  "family": "qwen",
+  "first_moe_layer": 0,
+  "fixed_reserved_bytes": 3378511872,
+  "h2d_bytes": 1160245180584,
+  "hqq_commit": "37502bea31f2969c6680c0c4a88ca74b3bb234a5",
+  "installed_reserved_bytes": 9145679872,
+  "max_new_tokens": 65,
+  "native_gate": true,
+  "offload_per_layer": 128,
+  "pinned_payload_bytes": 6076059696,
+  "quant_scale_bits": 8,
+  "quant_zero_bits": 8,
+  "quota_source": "demo_4_of_8",
+  "resident_slots": 5120,
+  "setup_ms": 456311.425328,
+  "shared_experts": "BF16",
+  "slots_per_layer": 128,
+  "speculative_prefetch": false,
+  "swaps": 978446,
+  "target_slots_per_layer": 128,
+  "warmed_projections": 7,
+  "working_reserve_bytes": 3500000000
+}

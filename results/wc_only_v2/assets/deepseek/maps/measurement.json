@@ -1,0 +1,19 @@
+{
+  "arm": "wc-v2-assets-deepseek-maps",
+  "attempt": "b44663c2172a4c3aaca2aec85c613dc8",
+  "binding": "1feb6dbca29f9516064cc9277062f664239d80edca975919f3609f1026145558",
+  "files": {
+    "attempts/b44663c2172a4c3aaca2aec85c613dc8/maps/manifest.json": "4c174a6008713acec9ec57c05f74dbc5530b5db254e0447205699ecc33eeaed8",
+    "attempts/b44663c2172a4c3aaca2aec85c613dc8/maps/routing_means.json": "ba808fb634b790d7af607c5d0ce090b9cbb98f0c73e7d538b01a030d69c35980",
+    "attempts/b44663c2172a4c3aaca2aec85c613dc8/memory.json": "e9af6e301fccaa2025b284b3f368448704f9dbd8c6b0d49eeaa8c6bf65f9ec6b",
+    "attempts/b44663c2172a4c3aaca2aec85c613dc8/settings.json": "4c174a6008713acec9ec57c05f74dbc5530b5db254e0447205699ecc33eeaed8",
+    "config.json": "c2d72bae063eeae29640515b4888b28e246b52da9ad72170ff8cad3e7e65a785"
+  },
+  "passed": true,
+  "peak_sample_bytes": 9286909952,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 64,
+  "round": 0,
+  "stage": "wc-v2-assets-deepseek-maps"
+}

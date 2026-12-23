@@ -1,0 +1,18 @@
+{
+  "arm": "wc-v2-d1-deepseek-fate",
+  "attempt": "4c8840b36a394842938c770fe37f8f11",
+  "binding": "0c0f8ac1d0653572ea6d556bfa33818422efa655af36367cefa4c650fa47dc68",
+  "files": {
+    "attempts/4c8840b36a394842938c770fe37f8f11/memory.json": "2c16792a60e39cc6810a5a55857f1536dc126ecf52cb2bc10cf545200b607e21",
+    "attempts/4c8840b36a394842938c770fe37f8f11/metrics.json": "ccdee57d9184eb912ec0705d285ddaf6c655dc627bebc96f72d2446b52af18d6",
+    "attempts/4c8840b36a394842938c770fe37f8f11/settings.json": "e86a5dec6817a49e1cae5b48a44a31d348a5897b39a0610c09bc8c83f7965320",
+    "config.json": "640a83500d8b6c1c6165d8d359a34b52bd0d0465df7fb5ebff16c4fef6747799"
+  },
+  "passed": true,
+  "peak_sample_bytes": 11767840768,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 80,
+  "round": 0,
+  "stage": "wc-v2-d1-deepseek-fate"
+}

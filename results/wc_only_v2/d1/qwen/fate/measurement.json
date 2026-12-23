@@ -1,0 +1,18 @@
+{
+  "arm": "wc-v2-d1-qwen-fate",
+  "attempt": "ab4063b0a0934dedb70952c1051bafe5",
+  "binding": "a64771542fe4a50a27ccf9b7b5870d714867e6bf95c584832af35866e25d6ef7",
+  "files": {
+    "attempts/ab4063b0a0934dedb70952c1051bafe5/memory.json": "351dd06285acbb26ca1f92895b8d6fb369cecf80536d33431b40778befe2c293",
+    "attempts/ab4063b0a0934dedb70952c1051bafe5/metrics.json": "1242151a806ec0026b2478edaf7a514a6fae261f7b0110f176127650fcda8bb2",
+    "attempts/ab4063b0a0934dedb70952c1051bafe5/settings.json": "8cc10582c04bb8285d0adb5b70b1dc71a936a557ce76afbe2b2ce4eb875de5bc",
+    "config.json": "ab7e146c0fae041e892f36507faba465075a29f17b4e898874c5f9f93cb6ab75"
+  },
+  "passed": true,
+  "peak_sample_bytes": 23105044480,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 80,
+  "round": 0,
+  "stage": "wc-v2-d1-qwen-fate"
+}

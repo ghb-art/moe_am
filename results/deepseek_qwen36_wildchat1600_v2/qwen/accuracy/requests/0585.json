@@ -1,0 +1,15 @@
+{
+  "attempt": "5a5eedee988c42b495365e617e107dcd",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "code",
+  "decode_steps": 0,
+  "index": 585,
+  "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scores": {
+    "dali": null,
+    "fate": null,
+    "finemoe": null,
+    "infinity": null
+  },
+  "stop_reason": "eos"
+}

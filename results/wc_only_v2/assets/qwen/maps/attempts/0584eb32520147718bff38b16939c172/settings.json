@@ -1,0 +1,79 @@
+{
+  "allocator_limit_bytes": 22000000000,
+  "attention": "FineMoE Qwen SDPA and DeltaNet graphs, FLA 0.5.2, Transformers 5.17.0 convolution",
+  "author_commit": "80717e96e6f52aaad6032b8844d6973a2daccca6",
+  "author_source_sha256": "89fdc7edb0393d2d6ac66d78ba23d785b921b39a00a23f6f8032697b24ed6b14",
+  "budget_bytes": 24000000000,
+  "build_cache": {
+    "allocator_reserved": 4901044224,
+    "cache_weight_bytes": 12268339200,
+    "cuda_free": 42330292224,
+    "cuda_total": 47665709056,
+    "effective_free": 18024493056,
+    "expert_slots": 1950,
+    "nvml_used": 5975506944
+  },
+  "dataset_manifest_sha256": "20cc98c5fc5610f4ba6182fca5662772ed6b608007927324350fc03331418d8d",
+  "device_memory_ratio": 0.8,
+  "dropped_updates": 0,
+  "experts": 256,
+  "family": "qwen",
+  "format_version": 3,
+  "hidden_size": 2048,
+  "history_dataset": "wildchat",
+  "history_file_sha256": "8003d61e677d58cd676412fd5a1f64056fff3e1a74c2cf81b5c40db730ffe068",
+  "history_ids_sha256": "7a3ceb8ff61d38340b960369fd0966899200ca71c8e9a351d11a891b5ddf6eaf",
+  "history_input_sha256": "29b72cb314bbaf358f30e7ca775c754dc3b379f855b8ee9b3df3839446f642d8",
+  "history_max_tokens": 16,
+  "history_new_tokens": 16,
+  "history_requests": 64,
+  "history_sha256": "81a10935bba3a810c62f29e9c4cbcb76eb9814b1aba829e3eaa0f62444d27018",
+  "kernel_assets": {
+    "causal_conv1d": "transformers 5.17.0 unwrapped torch functions",
+    "einops": "0.8.2",
+    "generation_sha256": "bb558d8676be95457126c82a32600dad206c13e4fb96b4f5d114f1f2483d7f62",
+    "image": "sha256:fcccc358405a9f491d42fdfd9f86f02cacf83e12f535b4f16dab9cd2fbeb72cb",
+    "modeling_sha256": "42b6ca1cd9a2f0754c3dec97f0708dfa7e97e1b6edd9fac88f3139e4e36316c2",
+    "native_sha256": "ee9457cf16bbbf8bb423daf82ec532d30a3c35b4f307915fa590f1aafe7c7a58",
+    "packages_sha256": "0bdb7c74bec211a6f69241342370967f26265753c2a7d8e64f95a9f2b9f3d666",
+    "routing_coefficient": "bfloat16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.17.0",
+    "triton": "3.6.0",
+    "uv_lock_sha256": "4ac97570d86ade6395d0247c2b611e1ff2133b01fdb01f7339d84fd2a2113b55",
+    "wheels": {
+      "accelerate": {
+        "sha256": "97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec",
+        "version": "1.15.0"
+      },
+      "fla-core": {
+        "sha256": "5e830c85bad3d0d34677f98ac7074d08687a3756f0f0499d95ceb96eb6920761",
+        "version": "0.5.2"
+      },
+      "flash-linear-attention": {
+        "sha256": "dcf405d81f5426393b59037097aa700d0f4a841465d5028d5aa543f4502f2400",
+        "version": "0.5.2"
+      },
+      "tokenizers": {
+        "sha256": "41c2f84d172449b4dadb9cdc508e3e364076613c35b16e76ecfe47a60d1e3305",
+        "version": "0.23.2"
+      },
+      "transformers": {
+        "sha256": "78ec1ce21579b38dfb83950a0658cd119f87212a2fcfdff478096ce9d6c03801",
+        "version": "5.17.0"
+      }
+    }
+  },
+  "layers": 40,
+  "map_capacity": 1000,
+  "map_observations": 1984,
+  "map_sha256": "2957aa09c0bb2bb833a5ea0041632f710e2295545406dd485c3c61a24bf2b36a",
+  "map_size": 1000,
+  "model_index_sha256": "41b9356101ebf8e7519e150dc811f80c4226e727301fbb032b890f006ed0be83",
+  "native_sha256": "ee9457cf16bbbf8bb423daf82ec532d30a3c35b4f307915fa590f1aafe7c7a58",
+  "original_map_archive_sha256": "b2dff9bd0aae3874e5032eec063fa06f6fc02e81c3965993aa5bfb422c3cb77c",
+  "prefetch_distance": 6,
+  "reserve_bytes": 2147483648,
+  "top_k": 8,
+  "trace_capacity": 64
+}

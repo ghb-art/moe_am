@@ -1,0 +1,18 @@
+{
+  "arm": "wc-v2-d1-qwen-promoe",
+  "attempt": "9a2284f4d6d7470fb9c442d15ad696ec",
+  "binding": "39fc6102feb088545ad2a814430aee3d679039596e9732824d401e8fa6afb7be",
+  "files": {
+    "attempts/9a2284f4d6d7470fb9c442d15ad696ec/memory.json": "31f35c987b52086a038216a4736218b0fd23b1264cf436788310b7eb3ea1190c",
+    "attempts/9a2284f4d6d7470fb9c442d15ad696ec/metrics.json": "9a9d8d88a8f7bf6a71c473daae12f44f20b80e8d924ca6cc8c1617b6ab563f73",
+    "attempts/9a2284f4d6d7470fb9c442d15ad696ec/settings.json": "b754ae927a8fbad1181e13e2fdc0126721aa2f9ec42cca8e4400978e96ba1296",
+    "config.json": "92fe691d101b228429044ccd3e050531f6244fe59877de546cd6f1eb7d55b0df"
+  },
+  "passed": true,
+  "peak_sample_bytes": 21368602624,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 80,
+  "round": 0,
+  "stage": "wc-v2-d1-qwen-promoe"
+}

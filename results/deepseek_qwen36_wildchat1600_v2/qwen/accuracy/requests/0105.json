@@ -1,0 +1,35 @@
+{
+  "attempt": "5a5eedee988c42b495365e617e107dcd",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "knowledge",
+  "decode_steps": 64,
+  "index": 105,
+  "native_sha256": "bda9c7356e62ea8d51a0651d00e8b43f01bb0b8a4bde51dc109cb778c797d60f",
+  "scores": {
+    "dali": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 18.922305764411025,
+      "recall": 83.359440267335
+    },
+    "fate": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 21.010860484544693,
+      "recall": 83.9546783625731
+    },
+    "finemoe": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 2.506265664160401,
+      "recall": 46.668755221386796
+    },
+    "infinity": {
+      "coverage": 100.0,
+      "events": 2394,
+      "exact": 0.0,
+      "recall": 24.712823725981618
+    }
+  },
+  "stop_reason": "length"
+}

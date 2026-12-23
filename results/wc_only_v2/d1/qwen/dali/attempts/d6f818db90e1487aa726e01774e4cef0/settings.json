@@ -1,0 +1,363 @@
+{
+  "actual_requests": 80,
+  "backbone": "Q8_0 / INT8 Marlin full attention and lm_head, native BF16 DeltaNet",
+  "binding_sha256": "73a0e28faeea65c7bf43ad465a091e6743ef61d9811f27515f92aab47273a479",
+  "cache_seed": 1234,
+  "calibration": "WildChat adjacent norm deltas",
+  "calibration_requests": 50,
+  "calibration_sha256": "15987f70d2446000f20944685a3339c7e0e172075b5192c6a798a7938fea9943",
+  "calibration_tokens": 3200,
+  "commit": "67a0c9163339e7c994c455c9907b29a4bd3b0714",
+  "cpu_threads": 4,
+  "cpu_workers": 3,
+  "dali_sha256": "4721a61871a0faca1316d1d1b21f77ef68e3375628286b6752cd18ff498a3b06",
+  "group_size": 64,
+  "history": true,
+  "host_copy": "single DMA fused gate_up/down",
+  "prefetch": 4,
+  "profile": {
+    "backbone": {
+      "act_order": false,
+      "activation_dtype": "bfloat16",
+      "attention_projections": 40,
+      "author_operator": "KLinearMarlin",
+      "bits": 8,
+      "dense_bytes": 1562378240,
+      "full_attention_layers": 10,
+      "ggml": "Q8_0",
+      "group_size": 64,
+      "kernel": "gptq_marlin_gemm",
+      "linears": 41,
+      "lm_head": 1,
+      "max_pack_elements": 4194304,
+      "mode": "GENERATE",
+      "native_deltanet_layers": 30,
+      "operator": "MarlinLinear",
+      "packed_weight_and_scale_bytes": 805601280
+    },
+    "cache_plan": {
+      "available": 16069254144,
+      "reserved": 4320133120,
+      "slots": 123,
+      "target": 128,
+      "whole_card_used": 5428150272
+    },
+    "calibration": {
+      "avg_corrected_cosine_sim": 0.9587033803646381,
+      "avg_raw_cosine_sim": 0.9071492415208083,
+      "batch_size": 16,
+      "cosine_sim_gain_pct": 5.155413884382975,
+      "num_res_vecs": 39,
+      "requests": 50,
+      "residual_sha256": "4721a61871a0faca1316d1d1b21f77ef68e3375628286b6752cd18ff498a3b06",
+      "seq_len": 64,
+      "total_tokens": 3200
+    },
+    "cpu_batch_experts": 16,
+    "expert_bytes": 3244032,
+    "expert_num": 256,
+    "ggml_types": [
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ],
+      [
+        "q8_0",
+        "q8_0",
+        "q8_0"
+      ]
+    ],
+    "grid_cpu_ms": [
+      0.09818963008001447,
+      0.1160314423032105,
+      0.19906600937247276,
+      0.33698027255013585,
+      0.48694282304495573,
+      0.69460179656744,
+      0.9461657027713954,
+      1.2880167923867702,
+      1.878873212262988,
+      2.6944084092974663,
+      3.7360425340011716,
+      5.278737400658429,
+      7.881042314693332,
+      10.545183497015387,
+      15.660725242923945,
+      20.864780119154602
+    ],
+    "grid_gpu_ms": [
+      0.019071999937295914,
+      0.019328000023961067,
+      0.019328000023961067,
+      0.01945599913597107,
+      0.020096000283956528,
+      0.02022399939596653,
+      0.033663999289274216,
+      0.036607999354600906,
+      0.04390399903059006,
+      0.03174399957060814,
+      0.054016001522541046,
+      0.03046399913728237,
+      0.03392000123858452,
+      0.03776000067591667,
+      0.046720001846551895,
+      0.05657599866390228,
+      0.0759039968252182,
+      0.09753599762916565
+    ],
+    "grid_w_cpu": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "grid_w_gpu": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512,
+      768,
+      1024
+    ],
+    "hidden_size": 2048,
+    "model_tag": "qwen-marlin8",
+    "moe_intermediate_size": 512,
+    "num_bits": 8,
+    "topk": 8,
+    "trans_ms": 0.13177679777145385
+  },
+  "scheduler": "greedy_assign_dali_cpu",
+  "slots": 123,
+  "staging": 24,
+  "swaps": 8,
+  "top_k": 8,
+  "vendor_sha256": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "0919717ef111bcd49ef56b82951c679060bd2b62858b62107cb21cf214481402",
+    "greedy_cuda/greedy.cpp": "ec899701f61c34d1474a74afb1ebaf59217461f127efe30e8e084822f7a6ddbb",
+    "ktransformers/dali/expert_cpugpu.py": "7527bca779d6e025468e91716b1450bbbebd012fca737448bfbde826c2dac87b",
+    "ktransformers/dali/expert_pool.py": "166a5cc801681ec1356446e8d03366837a6af32d7322846933b92a01cf766cfd",
+    "ktransformers/dali/runtime.py": "c83d9508b21aabea4b4513b56887242ff9cf546db83435536b23afcaf7ac00e0",
+    "ktransformers/dali/util/cache_tool.py": "6397bdf783de1132472baf7d28a141aaf6b355208f6cb5ae9e3f6c0eea905549",
+    "ktransformers/dali/util/find_exe_plan.py": "8ec3b9c4fb76c69c92acd8a87d8cc8e3dd6cdb8908773f705b26eee60840756d",
+    "ktransformers/dali/util/prefetch_tool.py": "b6825b5809c510f54d3cddbc9fbb68189141b4dfccfd39505f69a6c14a9f9696",
+    "ktransformers/warm_up.py": "500b692c996853be92fadf74315a71dd57921b5c50e8abe454dbd7e8f07a7de0"
+  },
+  "weights": "Routed GGML Q8_0 CPU / INT8 Marlin GPU",
+  "window": 4
+}

@@ -1,0 +1,15 @@
+{
+  "attempt": "c8c517996103481286da81613cb24d80",
+  "binding": "c6eab0ae4b7447d10563f4c5e39c78d714f32fd11f60b3256d6500a5a3b372ff",
+  "category": "chat",
+  "decode_steps": 1,
+  "index": 1592,
+  "native_sha256": "c2e9b379b9a29564c7d1f947dd449a7ceb36662d6a6e34cd56e12bd1d3f78295",
+  "scores": {
+    "dali": null,
+    "fate": null,
+    "finemoe": null,
+    "infinity": null
+  },
+  "stop_reason": "eos"
+}

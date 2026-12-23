@@ -1,0 +1,19 @@
+{
+  "arm": "wc-assets-deepseek-maps",
+  "attempt": "88fdc1b7b64749d5980c0706e28d6f2e",
+  "binding": "b304bfcdd2bc5e300f17ce0ed46ffb5a4082765015adb4f5ae0ab7f2a2fda5b2",
+  "files": {
+    "attempts/88fdc1b7b64749d5980c0706e28d6f2e/maps/manifest.json": "ed2de0840bcdbb58e09d5981a70c2688094e892ff6b993f52873d52fab526503",
+    "attempts/88fdc1b7b64749d5980c0706e28d6f2e/maps/routing_means.json": "ec890a34ddc7c28bb49e647f49e1b20ab48fad5c60bb9dbbe7a27611ea393cb2",
+    "attempts/88fdc1b7b64749d5980c0706e28d6f2e/memory.json": "bb57905a0e460e4d7801ba59ad86d9836331a7cf5b21ccbab62acd7e9d4f47f7",
+    "attempts/88fdc1b7b64749d5980c0706e28d6f2e/settings.json": "ed2de0840bcdbb58e09d5981a70c2688094e892ff6b993f52873d52fab526503",
+    "config.json": "1c25bf9d8114c20db43c90f5c1b918a346796ae452bdc6d150982221c846b6c2"
+  },
+  "passed": true,
+  "peak_sample_bytes": 11474239488,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 64,
+  "round": 0,
+  "stage": "wc-assets-deepseek-maps"
+}

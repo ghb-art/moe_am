@@ -1,0 +1,18 @@
+{
+  "arm": "wc-v2-d1-deepseek-mixtral",
+  "attempt": "744ed7bdf7b644138d55d048adbc7e4d",
+  "binding": "46807ab969103a8681a7cc865ff53b87222110347f66c19c5ec1f8f030d04e57",
+  "files": {
+    "attempts/744ed7bdf7b644138d55d048adbc7e4d/memory.json": "974e9994a5184d8e8e708b37b0d34be1eb4fae918ea1ecf61c2698c4ab08f6e5",
+    "attempts/744ed7bdf7b644138d55d048adbc7e4d/metrics.json": "6e88ddd39391fea78f8f77a21bf3ef1fc1e58b129d021654a71ffd643390b6cb",
+    "attempts/744ed7bdf7b644138d55d048adbc7e4d/settings.json": "2d7eb2d7d93c91dd8d5f17252025dcc35ddb8d5871cd500826b17589fcddc951",
+    "config.json": "142223cc0880fb005fa23b4882cfe8a3c3d242e768844f8066cedf41b1e860d1"
+  },
+  "passed": true,
+  "peak_sample_bytes": 6076170240,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 80,
+  "round": 0,
+  "stage": "wc-v2-d1-deepseek-mixtral"
+}

@@ -1,0 +1,6 @@
+{
+  "max_sampled_compute_process_sum_bytes": 0,
+  "max_sampled_device_used_bytes": 20487798784,
+  "samples": 1148,
+  "scope": "global GPU, finite-rate sampling; not an instantaneous peak guarantee"
+}

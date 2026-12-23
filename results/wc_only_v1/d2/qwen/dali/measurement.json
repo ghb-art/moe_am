@@ -1,0 +1,18 @@
+{
+  "arm": "wc-d2-qwen-dali",
+  "attempt": "65fffde2a7b94240b40088502ab7c977",
+  "binding": "187efee3fb64a958100dca69dc05b1e40170715b88ad7ba89b3b3de26e247297",
+  "files": {
+    "attempts/65fffde2a7b94240b40088502ab7c977/memory.json": "59924e79bb1a3cdb5264da26164f7071c91fbfdb833c401475bf442d355f58dc",
+    "attempts/65fffde2a7b94240b40088502ab7c977/metrics.json": "e5a5cb7b81c26ea357536293f941ae725e7766c151d27e6f37994a0730067a63",
+    "attempts/65fffde2a7b94240b40088502ab7c977/settings.json": "a63e84dc5532569f2a69281ea77e286cba93f869644f95e1086cdb394e894f29",
+    "config.json": "758809385d67ab94cd91d829eb83980ccbba66c0745b83b95992b4c335915954"
+  },
+  "passed": true,
+  "peak_sample_bytes": 21125332992,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 400,
+  "round": 0,
+  "stage": "wc-d2-qwen-dali"
+}

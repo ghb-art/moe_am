@@ -1,0 +1,18 @@
+{
+  "arm": "wc-d2-deepseek-promoe",
+  "attempt": "7f5eab3102d344e2b9673d5963eb65df",
+  "binding": "9afb36c9345e3df8802d8f431def7a3c69caa40bf5dcf7a2cfb8a5efdc993430",
+  "files": {
+    "attempts/7f5eab3102d344e2b9673d5963eb65df/memory.json": "1039e1b1a2f7ae241b16124ed0b64e6c5daf920b65267fbd1471237c06cee8cc",
+    "attempts/7f5eab3102d344e2b9673d5963eb65df/metrics.json": "4bb8b156d85b9b3f92502c15fbfd1ae3f53a1aa2da34505eb88051896e566c0a",
+    "attempts/7f5eab3102d344e2b9673d5963eb65df/settings.json": "14aecbdc0adf24c287f1a462a8398ed7720371c12aa0355f7900411f6313e50e",
+    "config.json": "974176184cf7b87c354c2a57e548ff91e61c30b7d008b87efcbffd1217d276da"
+  },
+  "passed": true,
+  "peak_sample_bytes": 11514085376,
+  "policy": "timing",
+  "public_export": true,
+  "requests": 400,
+  "round": 0,
+  "stage": "wc-d2-deepseek-promoe"
+}
