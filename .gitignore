@@ -1,0 +1,26 @@
+# Local downloads, restored text, inference outputs and compiler caches
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+*.partial
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.npz
+*.parquet
+*.jsonl
+*.arrow
+/models/
+/execution/
+/local/
+/data/
+/results/**/inputs/
